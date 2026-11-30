@@ -13,3 +13,9 @@ Validation: core test, debug APK build and Android lint succeeded using the pinn
 Adds strict v1 analysis JSON decoding and serialization, UTF-16 span validation against reviewed text, Unicode code-point limits, exposure enums with UNKNOWN defaults, incident snapshots and repository command/result interfaces. Errors contain only typed failure codes. Tests cover the shared fixtures, malformed/future data, surrogate boundaries, identity/time validation and round trips. No storage implementation is claimed by defining its interface.
 
 #14 validation: ten core tests passed using the checked-in wrapper with dependency verification enabled, including nine contract tests and the bootstrap boundary test. Shared analysis fixtures round-trip exactly. Independent contract review and merge remain outstanding.
+
+## #15 — Android CI and test foundations (implemented; device/CI verification pending)
+
+Adds pinned read-only build/test/lint and API 35 emulator workflows, plus installed-permission and private-sandbox instrumentation harnesses for app/data. Real Room migration/crypto/UI cases will be added with their feature implementations. No physical-device or user-data test is implied by the harness.
+
+#15 local validation: core tests, debug build, lint and both instrumentation APK builds passed. A deliberately inverted boundary assertion caused a failing test/exit status; the original test was restored and all ten tests passed. API 35 emulator image installation is still running. Stable workflow job names are documented; no required-check setting changed.
