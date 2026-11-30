@@ -19,3 +19,9 @@ Adds strict v1 analysis JSON decoding and serialization, UTF-16 span validation 
 Adds pinned read-only build/test/lint and API 35 emulator workflows, plus installed-permission and private-sandbox instrumentation harnesses for app/data. Real Room migration/crypto/UI cases will be added with their feature implementations. No physical-device or user-data test is implied by the harness.
 
 #15 local validation: core tests, debug build, lint and both instrumentation APK builds passed. A deliberately inverted boundary assertion caused a failing test/exit status; the original test was restored and all ten tests passed. API 35 emulator image installation is still running. Stable workflow job names are documented; no required-check setting changed.
+
+## #20 — Explainable local text analysis (implemented; evaluation/review pending)
+
+Adds deterministic bounded English rules for explicit secret requests, APK/remote-access requests, payment requests and pressure. Findings preserve original UTF-16 spans and stable explanation IDs; repetition does not increase severity. Unsupported input abstains; mixed scripts/hidden formatting show limited coverage. No LLM, probability, sender verification or network access is involved.
+
+Validation: 19 core tests pass, including nine analyzer tests for benign alerts, negated safety advice, separate malicious clauses, emoji spans, repeated/pathological input and unsupported/mixed scripts. The initial test run exposed a negation-scope bug across “but”; it was fixed and the suite rerun successfully. The two-second JVM stress-test bound is not a physical-device p95 measurement. Held-out evaluation and reference-device latency remain #58/#65 work; English-language coverage is declared/heuristic, not reliable automatic language identification. Independent review/merge remains required.
