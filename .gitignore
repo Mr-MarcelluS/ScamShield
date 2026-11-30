@@ -32,3 +32,8 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+# Kotlin/Python/Node local tooling caches
+.kotlin/
+__pycache__/
+node_modules/
