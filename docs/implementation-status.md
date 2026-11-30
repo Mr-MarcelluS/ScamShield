@@ -39,3 +39,9 @@ Adds a memory-only ViewModel, explicit share preview/analyze/discard, bounded pl
 Validation: core tests, debug APK, lint and Compose instrumentation APK compilation passed; merged-manifest/core checks pass. The first test build exposed a missing Compose test BOM; fixed and rebuilt. Four UI tests cover explicit analysis/discard, uncertainty copy, oversize rejection and incoming-share preview. Local device execution failed before tests because the software emulator had not booted its package service; GitHub's hardware-accelerated emulator is the validation path. Do not count compilation as UI test success. Process-death, TalkBack and physical-device acceptance remain explicit follow-up checks.
 
 #15 update: both Android CI jobs and foundation checks now pass on GitHub after verified BOM checksum additions and the hosted SDK-manager path correction. Installed-permission and private-sandbox tests ran on API 35. Independent merge remains pending.
+
+## #44 — Guidance catalog and exposure routing (core/data implemented; UI/review pending)
+
+Adds bounded strict catalog loading from packaged contracts, exact allowed destinations, all 81 exposure combinations, financial-loss priority, UNKNOWN prompts, invalid-replacement fallback and 90-day review/live-check age handling. Draft/stale catalogs retain broad urgent help while suppressing detailed procedural steps. No risk score enters the routing API. The bundled catalog remains draft; no live-form or independent review is fabricated. Android response controls and local progress are integrated with #43 next.
+
+Validation: 34 core tests pass, including six catalog tests, 81 combinations, 90/91-day boundaries, stale live-check detection, invalid/quoted fields, malformed dates, unsafe destinations and fallback. Debug APK and lint passed with the bundled asset adapter. Independent source review (#2), UI acceptance and merged review remain outstanding.
