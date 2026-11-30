@@ -15,3 +15,5 @@ jobs:
         run: python3 -m pip install -r requirements-dev.txt
       - name: Validate planning and contract artifacts
         run: python3 scripts/validate_foundation.py
+      - name: Test guidance safety preflight
+        run: python3 -m unittest discover -s tests -v
