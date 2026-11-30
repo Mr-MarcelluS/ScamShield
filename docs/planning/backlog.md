@@ -7,26 +7,26 @@ Prepared from all 67 original issues. Original descriptions, labels, milestones 
 | Issue | Deliverable | Owner | Milestone | Days | Dependencies |
 | --- | --- | --- | --- | --- | --- |
 | #1 | Review and accept product, architecture and privacy baseline | Mr-MarcelluS | M1 | 2 | None |
-| #2 | Validate and maintain official India response guidance | haneeshraj14-design | M1 | 2 | None |
-| #3 | Validate user journeys and accessible prototype with synthetic scenarios | siriramya28 | M1 | 3 | None |
+| #2 | Validate and maintain official India response guidance | Mr-MarcelluS | M1 | 2 | None |
+| #3 | Validate user journeys and accessible prototype with synthetic scenarios | Mr-MarcelluS | M1 | 3 | None |
 | #9 | Bootstrap pinned Android app, core and data modules | Mr-MarcelluS | M2 | 3 | #1 |
 | #14 | Implement versioned domain contracts and fixture compatibility | Mr-MarcelluS | M2 | 2 | #1, #9 |
-| #15 | Add Android CI, dependency checks and test foundations | haneeshraj14-design | M2 | 2 | #9 |
-| #16 | Implement share and paste intake with safe result states | siriramya28 | M2 | 3 | #9, #14 |
-| #20 | Implement explainable local text indicators and coverage handling | haneeshraj14-design | M2 | 4 | #14 |
-| #24 | Implement bounded structural URL parsing without network access | haneeshraj14-design | M2 | 3 | #14 |
-| #21 | Demonstrate offline text-to-incident-to-response vertical slice | siriramya28 | M2 | 2 | #16, #20, #24, #36, #43, #44, #55 |
+| #15 | Add Android CI, dependency checks and test foundations | Mr-MarcelluS | M2 | 2 | #9 |
+| #16 | Implement share and paste intake with safe result states | Mr-MarcelluS | M2 | 3 | #9, #14 |
+| #20 | Implement explainable local text indicators and coverage handling | Mr-MarcelluS | M2 | 4 | #14 |
+| #24 | Implement bounded structural URL parsing without network access | Mr-MarcelluS | M2 | 3 | #14 |
+| #21 | Demonstrate offline text-to-incident-to-response vertical slice | Mr-MarcelluS | M2 | 2 | #16, #20, #24, #36, #43, #44, #55 |
 | #36 | Implement encrypted incident repository and migration-safe persistence | Mr-MarcelluS | M2 | 4 | #14 |
-| #43 | Implement independent exposure questionnaire and urgent-help entry | siriramya28 | M2 | 2 | #14, #16 |
-| #44 | Implement curated guidance catalog and exposure routing | haneeshraj14-design | M2 | 3 | #2, #14 |
+| #43 | Implement independent exposure questionnaire and urgent-help entry | Mr-MarcelluS | M2 | 2 | #14, #16 |
+| #44 | Implement curated guidance catalog and exposure routing | Mr-MarcelluS | M2 | 3 | #2, #14 |
 | #55 | Implement and audit vault authentication, backup exclusion and deletion | Mr-MarcelluS | M2 | 4 | #9, #14 |
-| #39 | Build incident list, detail and local timeline management | siriramya28 | M3 | 3 | #36, #55, #21 |
+| #39 | Build incident list, detail and local timeline management | Mr-MarcelluS | M3 | 3 | #36, #55, #21 |
 | #40 | Preserve immutable encrypted evidence with crash-safe file handling | Mr-MarcelluS | M3 | 4 | #36, #55, #21 |
-| #30 | Implement selected screenshot import and review | siriramya28 | M4 | 2 | #40 |
-| #32 | Integrate bundled Latin OCR with correction and offline tests | siriramya28 | M4 | 4 | #30, #20, #24 |
-| #58 | Evaluate risk rules on held-out synthetic and adversarial cases | haneeshraj14-design | M5 | 4 | #20, #24, #32 |
-| #65 | Run release security, accessibility and device acceptance suite | haneeshraj14-design | M5 | 4 | #39, #40, #32, #58, #68, #15 |
-| #66 | Prepare reproducible synthetic end-to-end demonstration | siriramya28 | M5 | 1 | #65 |
+| #30 | Implement selected screenshot import and review | Mr-MarcelluS | M4 | 2 | #40 |
+| #32 | Integrate bundled Latin OCR with correction and offline tests | Mr-MarcelluS | M4 | 4 | #30, #20, #24 |
+| #58 | Evaluate risk rules on held-out synthetic and adversarial cases | Mr-MarcelluS | M5 | 4 | #20, #24, #32 |
+| #65 | Run release security, accessibility and device acceptance suite | Mr-MarcelluS | M5 | 4 | #39, #40, #32, #58, #68, #15 |
+| #66 | Prepare reproducible synthetic end-to-end demonstration | Mr-MarcelluS | M5 | 1 | #65 |
 | #67 | Finalize release handoff, privacy notice and distinct product identity | Mr-MarcelluS | M5 | 2 | #65, #66 |
 | #68 | Export selected evidence and incident summary with consent | Mr-MarcelluS | M3 | 4 | #39, #40 |
 

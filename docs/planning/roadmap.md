@@ -1,5 +1,7 @@
 # Roadmap and team handoff
 
+Current ownership: all 23 open issues were verified under Mr-MarcelluS on 2026-11-30. The team split below is historical planning context, not current assignments. See [takeover audit and execution sequence](takeover-audit.md). Independent review requirements remain in effect.
+
 ## Delivery sequence
 
 The 67-issue draft becomes 23 focused deliverables across five milestones. Twenty-two issue references are reused and one export task is added. Thirty-five overlapping issues are superseded and ten unnecessary/future tasks are deferred with explanations. No issue is deleted. Existing milestone IDs 1–5 are reused; empty legacy milestones 6–9 are closed with migration notes. Their original names remain in the audit record.
