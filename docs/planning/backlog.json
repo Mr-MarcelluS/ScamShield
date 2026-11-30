@@ -2,9 +2,7 @@
   "version": 1,
   "status": "reconciled and read back on GitHub; architecture pending PR #69 review",
   "assignees": [
-    "Mr-MarcelluS",
-    "haneeshraj14-design",
-    "siriramya28"
+    "Mr-MarcelluS"
   ],
   "milestones": [
     {
@@ -57,7 +55,7 @@
     {
       "number": 2,
       "title": "Validate and maintain official India response guidance",
-      "owner": "haneeshraj14-design",
+      "owner": "Mr-MarcelluS",
       "milestone": 1,
       "effort_days": 2,
       "dependencies": [],
@@ -77,7 +75,7 @@
     {
       "number": 3,
       "title": "Validate user journeys and accessible prototype with synthetic scenarios",
-      "owner": "siriramya28",
+      "owner": "Mr-MarcelluS",
       "milestone": 1,
       "effort_days": 3,
       "dependencies": [],
@@ -143,7 +141,7 @@
     {
       "number": 15,
       "title": "Add Android CI, dependency checks and test foundations",
-      "owner": "haneeshraj14-design",
+      "owner": "Mr-MarcelluS",
       "milestone": 2,
       "effort_days": 2,
       "dependencies": [
@@ -166,7 +164,7 @@
     {
       "number": 16,
       "title": "Implement share and paste intake with safe result states",
-      "owner": "siriramya28",
+      "owner": "Mr-MarcelluS",
       "milestone": 2,
       "effort_days": 3,
       "dependencies": [
@@ -190,7 +188,7 @@
     {
       "number": 20,
       "title": "Implement explainable local text indicators and coverage handling",
-      "owner": "haneeshraj14-design",
+      "owner": "Mr-MarcelluS",
       "milestone": 2,
       "effort_days": 4,
       "dependencies": [
@@ -213,7 +211,7 @@
     {
       "number": 24,
       "title": "Implement bounded structural URL parsing without network access",
-      "owner": "haneeshraj14-design",
+      "owner": "Mr-MarcelluS",
       "milestone": 2,
       "effort_days": 3,
       "dependencies": [
@@ -236,7 +234,7 @@
     {
       "number": 21,
       "title": "Demonstrate offline text-to-incident-to-response vertical slice",
-      "owner": "siriramya28",
+      "owner": "Mr-MarcelluS",
       "milestone": 2,
       "effort_days": 2,
       "dependencies": [
@@ -288,7 +286,7 @@
     {
       "number": 43,
       "title": "Implement independent exposure questionnaire and urgent-help entry",
-      "owner": "siriramya28",
+      "owner": "Mr-MarcelluS",
       "milestone": 2,
       "effort_days": 2,
       "dependencies": [
@@ -312,7 +310,7 @@
     {
       "number": 44,
       "title": "Implement curated guidance catalog and exposure routing",
-      "owner": "haneeshraj14-design",
+      "owner": "Mr-MarcelluS",
       "milestone": 2,
       "effort_days": 3,
       "dependencies": [
@@ -360,7 +358,7 @@
     {
       "number": 39,
       "title": "Build incident list, detail and local timeline management",
-      "owner": "siriramya28",
+      "owner": "Mr-MarcelluS",
       "milestone": 3,
       "effort_days": 3,
       "dependencies": [
@@ -409,7 +407,7 @@
     {
       "number": 30,
       "title": "Implement selected screenshot import and review",
-      "owner": "siriramya28",
+      "owner": "Mr-MarcelluS",
       "milestone": 4,
       "effort_days": 2,
       "dependencies": [
@@ -432,7 +430,7 @@
     {
       "number": 32,
       "title": "Integrate bundled Latin OCR with correction and offline tests",
-      "owner": "siriramya28",
+      "owner": "Mr-MarcelluS",
       "milestone": 4,
       "effort_days": 4,
       "dependencies": [
@@ -457,7 +455,7 @@
     {
       "number": 58,
       "title": "Evaluate risk rules on held-out synthetic and adversarial cases",
-      "owner": "haneeshraj14-design",
+      "owner": "Mr-MarcelluS",
       "milestone": 5,
       "effort_days": 4,
       "dependencies": [
@@ -482,7 +480,7 @@
     {
       "number": 65,
       "title": "Run release security, accessibility and device acceptance suite",
-      "owner": "haneeshraj14-design",
+      "owner": "Mr-MarcelluS",
       "milestone": 5,
       "effort_days": 4,
       "dependencies": [
@@ -510,7 +508,7 @@
     {
       "number": 66,
       "title": "Prepare reproducible synthetic end-to-end demonstration",
-      "owner": "siriramya28",
+      "owner": "Mr-MarcelluS",
       "milestone": 5,
       "effort_days": 1,
       "dependencies": [

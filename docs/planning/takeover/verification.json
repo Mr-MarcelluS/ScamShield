@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-30",
+  "method": "gh api --paginate state=all per_page=100, independent read after connector PATCH, PR records excluded",
+  "counts": {
+    "total": 68,
+    "open": 23,
+    "closed": 45,
+    "developer_a": 8,
+    "developer_c": 7,
+    "reassigned": 15,
+    "already_owner": 8,
+    "unassigned": 0,
+    "manual_review": 0
+  },
+  "unchanged_fields": [
+    "title",
+    "body",
+    "labels",
+    "milestone",
+    "state",
+    "state_reason",
+    "comments"
+  ],
+  "comments_and_timeline": "All 68 issues fetched with pagination; raw local evidence /workspace/scratch/audit. No issue comments found.",
+  "foundation_pr": {
+    "number": 69,
+    "reviewDecision": "REVIEW_REQUIRED",
+    "mergeStateStatus": "BLOCKED",
+    "reviews": 0,
+    "checks": "validate-foundation SUCCESS"
+  },
+  "permissions_limit": "GET branches/main/protection returned HTTP 403 Resource not accessible by integration; no protection changes attempted"
+}
