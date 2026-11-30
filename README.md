@@ -32,3 +32,7 @@ The first demonstration is an offline text review followed by exposure questions
 For the foundation checks, install Python 3.11+ and run `python -m pip install -r requirements-dev.txt` then `python scripts/validate_foundation.py` from the repository root. These validate planning artifacts, not application behavior.
 
 Android bootstrap is tracked in #9. It must pin Android Studio/JDK/Gradle/AGP/Kotlin versions together, check in the Gradle wrapper and dependency verification, and document build commands. No Android build command is advertised as working before that issue is complete. No `.env` or backend credentials are needed for the local MVP.
+
+## Android development branch
+
+The app/core/data bootstrap is being built in issue branches. See [Android setup](docs/android-development.md) and [implementation status](docs/implementation-status.md) for reproducible commands and validation limits. Foundation documents remain subject to independent review.

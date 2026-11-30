@@ -71,7 +71,7 @@ def main():
     assert financial['priority'] == 0 and financial['trigger'] == 'paid_yes'
     assert {'tel:1930', 'https://cybercrime.gov.in/'} <= set(financial['destinations'])
     for file in ROOT.rglob('*.md'):
-        if '.git' in file.parts:
+        if {'.git', 'node_modules', '.venv', 'venv', '.gradle', 'build'} & set(file.relative_to(ROOT).parts):
             continue
         for target in re.findall(r'(?<!!)\[[^\]]*\]\(([^)]+)\)', file.read_text()):
             if re.match(r'^[a-zA-Z][a-zA-Z0-9+.-]*:', target) or target.startswith('#'):
