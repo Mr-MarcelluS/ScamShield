@@ -31,3 +31,11 @@ Validation: 19 core tests pass, including nine analyzer tests for benign alerts,
 Adds local URI/IDN parsing, defanged display and original UTF-16 spans. Limits inspection to 20 candidates and rejects parsing over 2048 UTF-16 units per candidate. Reports actual host, userinfo, Unicode/punycode, IPv4/IPv6, unusual ports, encoded authority, malformed syntax, unsupported schemes and unresolved short links. No URL is visited, resolved or treated as safe because of HTTPS. A review service composes structural findings with text analysis without overriding unsupported coverage.
 
 Validation: 28 core tests pass, including nine URL tests covering suffix tricks, encoded separators, Unicode, ports, IPv6, punctuation/emoji spans, candidate/size limits, long punctuation tails and unsupported-language integration. The parser uses URI/IDN only, with no DNS or HTTP APIs. Foundation and module boundaries pass. Independent review/merge remains outstanding.
+
+## #16 — Android share/paste intake (implemented; UI acceptance running)
+
+Adds a memory-only ViewModel, explicit share preview/analyze/discard, bounded plain-text input, background local analysis, explanatory findings, defanged non-navigable URLs, uncertainty/coverage states, accessible labels and loading/error handling. Share extras are cleared and restored activities do not reload the original share intent. No SavedStateHandle or persistent draft store is used.
+
+Validation: core tests, debug APK, lint and Compose instrumentation APK compilation passed; merged-manifest/core checks pass. The first test build exposed a missing Compose test BOM; fixed and rebuilt. Four UI tests cover explicit analysis/discard, uncertainty copy, oversize rejection and incoming-share preview. Local device execution failed before tests because the software emulator had not booted its package service; GitHub's hardware-accelerated emulator is the validation path. Do not count compilation as UI test success. Process-death, TalkBack and physical-device acceptance remain explicit follow-up checks.
+
+#15 update: both Android CI jobs and foundation checks now pass on GitHub after verified BOM checksum additions and the hosted SDK-manager path correction. Installed-permission and private-sandbox tests ran on API 35. Independent merge remains pending.
