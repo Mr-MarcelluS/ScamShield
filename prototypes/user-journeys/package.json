@@ -1,0 +1,1 @@
+{"name":"scamshield-journey-study","private":true,"version":"0.1.0","description":"Synthetic research prototype, not the Android application","scripts":{"test":"node --test journey.test.cjs"},"devDependencies":{"playwright":"1.62.1"}}

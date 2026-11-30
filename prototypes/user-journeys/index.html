@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ScamShield — fictional journey study</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+<p class="eyebrow">ScamShield · Research prototype</p>
+<h1>A moment to review. A clear next step.</h1>
+<p>Fictional examples only. This prototype does not detect scams, encrypt records, call anyone or send reports. Session examples disappear on reload.</p>
+<nav aria-label="Study navigation">
+<button id="home">Start</button><button id="urgent">I need help now</button><button id="incidents">Session incident</button><button id="reset">Reset session</button>
+</nav>
+</header>
+<main id="main">
+<section id="intake" aria-labelledby="intake-heading">
+<h2 id="intake-heading" tabindex="-1">Review a fictional message</h2>
+<p>In the planned app, you choose what to paste or share. For this study, choose an example; do not enter personal messages.</p>
+<label for="scenario">Fictional scenario</label>
+<select id="scenario">
+<option value="request">A request for an account secret</option>
+<option value="no-signals">A message with no supported warning signs</option>
+<option value="unsupported">An unsupported-language example</option>
+</select>
+<h3>Message preview</h3><blockquote id="message"></blockquote>
+<button id="review">Review example result</button>
+</section>
+<section id="result" aria-labelledby="result-heading" hidden>
+<h2 id="result-heading" tabindex="-1">Example result</h2>
+<p class="notice">Predetermined study result, not live detection.</p>
+<h3 id="band"></h3><p id="explanation"></p><p id="limitation"></p>
+<button id="exposure-next">What happened next?</button><button id="cancel">Discard example</button>
+</section>
+<section id="exposure" aria-labelledby="exposure-heading" hidden>
+<h2 id="exposure-heading" tabindex="-1">What happened?</h2>
+<p>Answer for the fictional scenario. You do not need a message or an analysis result to get help. Never enter an OTP, password or account number.</p>
+<form id="answers">
+<fieldset><legend>Did you open a link?</legend><label><input type="radio" name="clicked" value="YES"> Yes</label><label><input type="radio" name="clicked" value="NO"> No</label><label><input type="radio" name="clicked" value="UNKNOWN" checked> Not sure</label></fieldset>
+<fieldset><legend>Did you share an OTP, password or other account secret?</legend><label><input type="radio" name="secret" value="YES"> Yes</label><label><input type="radio" name="secret" value="NO"> No</label><label><input type="radio" name="secret" value="UNKNOWN" checked> Not sure</label></fieldset>
+<fieldset><legend>Did you install an app or allow remote access?</legend><label><input type="radio" name="installed" value="YES"> Yes</label><label><input type="radio" name="installed" value="NO"> No</label><label><input type="radio" name="installed" value="UNKNOWN" checked> Not sure</label></fieldset>
+<fieldset><legend>Did you send or lose money?</legend><label><input type="radio" name="paid" value="YES"> Yes</label><label><input type="radio" name="paid" value="NO"> No</label><label><input type="radio" name="paid" value="UNKNOWN" checked> Not sure</label></fieldset>
+<button type="submit">Show next steps</button>
+</form>
+</section>
+<section id="guidance" aria-labelledby="guidance-heading" hidden>
+<h2 id="guidance-heading" tabindex="-1">Your next steps</h2>
+<div id="actions"></div>
+<p>Study copy from the draft guidance catalog. Official links and calls are disabled in this prototype. There is no automated filing or guarantee of recovery.</p>
+<button id="keep">Keep fictional incident for this session</button><button id="edit-answers">Change answers</button>
+</section>
+<section id="incident" aria-labelledby="incident-heading" hidden>
+<h2 id="incident-heading" tabindex="-1">Session incident</h2>
+<p id="incident-summary"></p><p id="incident-answers"></p>
+<p>This is an in-memory study example, not an encrypted vault or an official complaint. The planned app requires device authentication for durable storage; uninstalling or losing keys can make saved evidence unrecoverable.</p>
+<button id="export">Preview sharing choices</button><button id="delete">Remove session incident</button>
+</section>
+<section id="export-preview" aria-labelledby="export-preview-heading" hidden>
+<h2 id="export-preview-heading" tabindex="-1">Review what you would share</h2>
+<p>Nothing is sent or downloaded. This preview tests selection and consent wording.</p>
+<label><input id="include-original" type="checkbox"> Include the original fictional message</label>
+<h3>Exact preview contents</h3><pre id="package"></pre>
+<p class="notice">In the planned app, selected originals can reveal details removed from the summary. A recipient's copies cannot be recalled.</p>
+<label><input id="consent" type="checkbox"> I understand that a recipient could keep their copy.</label>
+<button id="finish" disabled>Finish preview only</button><button id="back-incident">Back to incident</button>
+</section>
+<section id="finished" aria-labelledby="finished-heading" hidden>
+<h2 id="finished-heading" tabindex="-1">Preview finished</h2>
+<p>Nothing was sent. Tell the facilitator what you expected the recipient to receive, then return to the session incident.</p>
+<button id="return-incident">Return to incident</button>
+</section>
+<p id="status" role="status" aria-live="polite"></p>
+</main>
+<footer>Independent research project. Not affiliated with any government reporting service.</footer>
+</body>
+</html>
