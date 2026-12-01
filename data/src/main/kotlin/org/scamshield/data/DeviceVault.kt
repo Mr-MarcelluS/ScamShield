@@ -22,7 +22,7 @@ import org.scamshield.core.Outcome
 import org.scamshield.core.isIncidentId
 
 /** One instance per process. No plaintext key cache; every operation rechecks device/session state. */
-class DeviceVault(context: Context, private val elapsed: () -> Long = SystemClock::elapsedRealtime) {
+class DeviceVault(context: Context, private val elapsed: () -> Long = SystemClock::elapsedRealtime) : VaultCipher {
     private val app = context.applicationContext
     private val keyguard = app.getSystemService(KeyguardManager::class.java)
     private val marker = File(app.noBackupFilesDir, "vault-initialized-v1")
@@ -72,7 +72,7 @@ class DeviceVault(context: Context, private val elapsed: () -> Long = SystemCloc
     @Synchronized fun background() { if (backgroundAt == null) backgroundAt = elapsed() }
     @Synchronized fun foreground() { checkSession(); backgroundAt = null }
     @Synchronized fun lock() { unlocked = false; backgroundAt = null }
-    @Synchronized fun isUnlocked(): Boolean = checkSession()
+    @Synchronized override fun isUnlocked(): Boolean = checkSession()
     private fun checkSession(): Boolean {
         if (!keyguard.isDeviceSecure || keyguard.isDeviceLocked || backgroundAt?.let { elapsed() - it >= 60_000 } == true) unlocked = false
         return unlocked
@@ -81,17 +81,17 @@ class DeviceVault(context: Context, private val elapsed: () -> Long = SystemCloc
         if (!marker.exists()) return null
         return store().getKey(alias, null) as? SecretKey
     }
-    @Synchronized fun createIncidentKey(id: String): Outcome<ByteArray> = access {
+    @Synchronized override fun createIncidentKey(id: String): Outcome<ByteArray> = access {
         if (!isIncidentId(id)) return@access Outcome.Error(Failure.INVALID_INPUT)
         val master = master() ?: return@access Outcome.Error(Failure.KEY_UNAVAILABLE)
         val raw = AesEnvelope.newDataKey()
         try { Outcome.Success(AesEnvelope.seal(master, raw, AesEnvelope.aad(id, AesEnvelope.Purpose.INCIDENT_KEY))) }
         finally { raw.fill(0) }
     }
-    @Synchronized fun encrypt(id: String, wrappedKey: ByteArray, plaintext: ByteArray, evidenceId: String? = null): Outcome<ByteArray> =
+    @Synchronized override fun encrypt(id: String, wrappedKey: ByteArray, plaintext: ByteArray, evidenceId: String?): Outcome<ByteArray> =
         withKey(id, wrappedKey) { key -> AesEnvelope.seal(key, plaintext, AesEnvelope.aad(id,
             if (evidenceId == null) AesEnvelope.Purpose.INCIDENT_PAYLOAD else AesEnvelope.Purpose.EVIDENCE, evidenceId ?: id)) }
-    @Synchronized fun decrypt(id: String, wrappedKey: ByteArray, ciphertext: ByteArray, evidenceId: String? = null): Outcome<ByteArray> =
+    @Synchronized override fun decrypt(id: String, wrappedKey: ByteArray, ciphertext: ByteArray, evidenceId: String?): Outcome<ByteArray> =
         withKey(id, wrappedKey) { key -> AesEnvelope.open(key, ciphertext, AesEnvelope.aad(id,
             if (evidenceId == null) AesEnvelope.Purpose.INCIDENT_PAYLOAD else AesEnvelope.Purpose.EVIDENCE, evidenceId ?: id)) }
     private fun withKey(id: String, wrapped: ByteArray, operation: (SecretKey) -> ByteArray): Outcome<ByteArray> = access {
@@ -105,8 +105,8 @@ class DeviceVault(context: Context, private val elapsed: () -> Long = SystemCloc
         } finally { raw.fill(0) }
     }
     /** Explicit destructive reset only. Remove the marker only AFTER all dependent storage was removed. */
-    @Synchronized fun destroyKey(): Outcome<Unit> = guarded { lock(); store().deleteEntry(alias); Outcome.Success(Unit) }
-    @Synchronized fun finishResetAfterDataDeletion(): Outcome<Unit> = guarded {
+    @Synchronized override fun destroyKey(): Outcome<Unit> = guarded { lock(); store().deleteEntry(alias); Outcome.Success(Unit) }
+    @Synchronized override fun finishResetAfterDataDeletion(): Outcome<Unit> = guarded {
         if (store().containsAlias(alias)) return@guarded Outcome.Error(Failure.CONFLICT)
         if (marker.exists() && !marker.delete()) Outcome.Error(Failure.IO_FAILURE) else Outcome.Success(Unit)
     }

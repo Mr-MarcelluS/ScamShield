@@ -1,5 +1,6 @@
-plugins { id("com.android.library"); kotlin("android") }
+plugins { id("com.android.library"); kotlin("android"); kotlin("kapt"); kotlin("plugin.serialization") }
 android {
+    sourceSets["androidTest"].assets.srcDir("$projectDir/schemas")
     namespace = "org.scamshield.data"
     compileSdk = 35
     defaultConfig { minSdk = 26; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }
@@ -14,3 +15,12 @@ dependencies {
 }
 
 dependencies { testImplementation("junit:junit:4.13.2") }
+
+
+kapt { arguments { arg("room.schemaLocation", "$projectDir/schemas") } }
+dependencies {
+    implementation("androidx.room:room-runtime:2.7.1")
+    kapt("androidx.room:room-compiler:2.7.1")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.8.1")
+    androidTestImplementation("androidx.room:room-testing:2.7.1")
+}
