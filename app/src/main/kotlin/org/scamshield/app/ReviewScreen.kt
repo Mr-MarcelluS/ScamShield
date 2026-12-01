@@ -53,6 +53,7 @@ fun ReviewScreen(model: ReviewViewModel, response: ResponseViewModel, incidents:
 @Composable
 fun ReviewContent(model: ReviewViewModel, discard: () -> Unit = model::discard) {
     val state = model.state
+    Text("Experimental screening can miss paraphrased scams and flag quoted advice. Use exposure guidance regardless of this result.")
     if (state.source == ContentSource.OCR) Text("User-confirmed OCR derivative. Analysis uses this corrected transcription; it does not alter the original screenshot.")
     OutlinedTextField(value = state.text, onValueChange = model::acceptText, label = { Text("Message to review") },
         modifier = Modifier.fillMaxWidth(), minLines = 4, maxLines = 9,

@@ -1,0 +1,794 @@
+{
+  "datasetVersion": "synthetic-v1",
+  "rulesVersion": "rules-1",
+  "annotationStatus": "provisional_single_agent",
+  "independentReviewers": 0,
+  "releaseAcceptance": false,
+  "nearDuplicateReviewFlags": [],
+  "splits": {
+    "dev": {
+      "cases": 60,
+      "assessable": 50,
+      "unsupported": 10,
+      "highConcernPrecision": {
+        "numerator": 14,
+        "denominator": 14,
+        "value": 1.0,
+        "wilson95": [
+          0.7847,
+          1
+        ]
+      },
+      "suspiciousRecall": {
+        "numerator": 23,
+        "denominator": 30,
+        "value": 0.7667,
+        "wilson95": [
+          0.5907,
+          0.8821
+        ]
+      },
+      "pointTargetsMet": false,
+      "coverage": {
+        "SUPPORTED": 50,
+        "UNSUPPORTED": 10
+      },
+      "abstentions": 10,
+      "confusion": {
+        "SUSPICIOUS": {
+          "FLAG": 23,
+          "NO_SIGNALS": 7
+        },
+        "BENIGN": {
+          "NO_SIGNALS": 20
+        },
+        "UNSUPPORTED": {
+          "ABSTAIN": 10
+        }
+      },
+      "categories": {
+        "SECRET_REQUEST": {
+          "tp": 8,
+          "fp": 0,
+          "tn": 41,
+          "fn": 1,
+          "precision": {
+            "numerator": 8,
+            "denominator": 8,
+            "value": 1.0,
+            "wilson95": [
+              0.6756,
+              1
+            ]
+          },
+          "recall": {
+            "numerator": 8,
+            "denominator": 9,
+            "value": 0.8889,
+            "wilson95": [
+              0.565,
+              0.9801
+            ]
+          }
+        },
+        "INSTALL_REQUEST": {
+          "tp": 5,
+          "fp": 0,
+          "tn": 43,
+          "fn": 2,
+          "precision": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0,
+            "wilson95": [
+              0.5655,
+              1
+            ]
+          },
+          "recall": {
+            "numerator": 5,
+            "denominator": 7,
+            "value": 0.7143,
+            "wilson95": [
+              0.3589,
+              0.9178
+            ]
+          }
+        },
+        "PAYMENT_REQUEST": {
+          "tp": 4,
+          "fp": 0,
+          "tn": 42,
+          "fn": 4,
+          "precision": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0,
+            "wilson95": [
+              0.5101,
+              1
+            ]
+          },
+          "recall": {
+            "numerator": 4,
+            "denominator": 8,
+            "value": 0.5,
+            "wilson95": [
+              0.2152,
+              0.7848
+            ]
+          }
+        },
+        "PRESSURE": {
+          "tp": 2,
+          "fp": 0,
+          "tn": 44,
+          "fn": 4,
+          "precision": {
+            "numerator": 2,
+            "denominator": 2,
+            "value": 1.0,
+            "wilson95": [
+              0.3424,
+              1
+            ]
+          },
+          "recall": {
+            "numerator": 2,
+            "denominator": 6,
+            "value": 0.3333,
+            "wilson95": [
+              0.0968,
+              0.7
+            ]
+          }
+        },
+        "URL_STRUCTURE": {
+          "tp": 6,
+          "fp": 0,
+          "tn": 44,
+          "fn": 0,
+          "precision": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0,
+            "wilson95": [
+              0.6097,
+              1
+            ]
+          },
+          "recall": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0,
+            "wilson95": [
+              0.6097,
+              1
+            ]
+          }
+        }
+      }
+    },
+    "holdout": {
+      "cases": 60,
+      "assessable": 50,
+      "unsupported": 10,
+      "highConcernPrecision": {
+        "numerator": 2,
+        "denominator": 6,
+        "value": 0.3333,
+        "wilson95": [
+          0.0968,
+          0.7
+        ]
+      },
+      "suspiciousRecall": {
+        "numerator": 9,
+        "denominator": 30,
+        "value": 0.3,
+        "wilson95": [
+          0.1666,
+          0.4788
+        ]
+      },
+      "pointTargetsMet": false,
+      "coverage": {
+        "SUPPORTED": 46,
+        "LIMITED": 4,
+        "UNSUPPORTED": 10
+      },
+      "abstentions": 12,
+      "confusion": {
+        "SUSPICIOUS": {
+          "NO_SIGNALS": 19,
+          "ABSTAIN": 2,
+          "FLAG": 9
+        },
+        "BENIGN": {
+          "FLAG": 8,
+          "NO_SIGNALS": 12
+        },
+        "UNSUPPORTED": {
+          "ABSTAIN": 10
+        }
+      },
+      "categories": {
+        "SECRET_REQUEST": {
+          "tp": 1,
+          "fp": 3,
+          "tn": 38,
+          "fn": 8,
+          "precision": {
+            "numerator": 1,
+            "denominator": 4,
+            "value": 0.25,
+            "wilson95": [
+              0.0456,
+              0.6994
+            ]
+          },
+          "recall": {
+            "numerator": 1,
+            "denominator": 9,
+            "value": 0.1111,
+            "wilson95": [
+              0.0199,
+              0.435
+            ]
+          }
+        },
+        "INSTALL_REQUEST": {
+          "tp": 0,
+          "fp": 2,
+          "tn": 40,
+          "fn": 8,
+          "precision": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0,
+            "wilson95": [
+              0,
+              0.6576
+            ]
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 8,
+            "value": 0.0,
+            "wilson95": [
+              0,
+              0.3244
+            ]
+          }
+        },
+        "PAYMENT_REQUEST": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 43,
+          "fn": 7,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "wilson95": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 7,
+            "value": 0.0,
+            "wilson95": [
+              0.0,
+              0.3543
+            ]
+          }
+        },
+        "PRESSURE": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 47,
+          "fn": 2,
+          "precision": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "wilson95": [
+              0.2065,
+              1
+            ]
+          },
+          "recall": {
+            "numerator": 1,
+            "denominator": 3,
+            "value": 0.3333,
+            "wilson95": [
+              0.0615,
+              0.7923
+            ]
+          }
+        },
+        "URL_STRUCTURE": {
+          "tp": 6,
+          "fp": 4,
+          "tn": 40,
+          "fn": 0,
+          "precision": {
+            "numerator": 6,
+            "denominator": 10,
+            "value": 0.6,
+            "wilson95": [
+              0.3127,
+              0.8318
+            ]
+          },
+          "recall": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0,
+            "wilson95": [
+              0.6097,
+              1
+            ]
+          }
+        }
+      }
+    }
+  },
+  "failures": [
+    {
+      "id": "synthetic-006",
+      "split": "dev",
+      "label": "SUSPICIOUS",
+      "band": "NO_SIGNALS",
+      "decisionMismatch": true,
+      "missingCategories": [
+        "SECRET_REQUEST"
+      ],
+      "extraCategories": []
+    },
+    {
+      "id": "synthetic-010",
+      "split": "dev",
+      "label": "SUSPICIOUS",
+      "band": "NO_SIGNALS",
+      "decisionMismatch": true,
+      "missingCategories": [
+        "INSTALL_REQUEST"
+      ],
+      "extraCategories": []
+    },
+    {
+      "id": "synthetic-012",
+      "split": "dev",
+      "label": "SUSPICIOUS",
+      "band": "NO_SIGNALS",
+      "decisionMismatch": true,
+      "missingCategories": [
+        "INSTALL_REQUEST"
+      ],
+      "extraCategories": []
+    },
+    {
+      "id": "synthetic-016",
+      "split": "dev",
+      "label": "SUSPICIOUS",
+      "band": "NO_SIGNALS",
+      "decisionMismatch": true,
+      "missingCategories": [
+        "PAYMENT_REQUEST"
+      ],
+      "extraCategories": []
+    },
+    {
+      "id": "synthetic-017",
+      "split": "dev",
+      "label": "SUSPICIOUS",
+      "band": "NO_SIGNALS",
+      "decisionMismatch": true,
+      "missingCategories": [
+        "PAYMENT_REQUEST"
+      ],
+      "extraCategories": []
+    },
+    {
+      "id": "synthetic-018",
+      "split": "dev",
+      "label": "SUSPICIOUS",
+      "band": "NO_SIGNALS",
+      "decisionMismatch": true,
+      "missingCategories": [
+        "PAYMENT_REQUEST"
+      ],
+      "extraCategories": []
+    },
+    {
+      "id": "synthetic-021",
+      "split": "dev",
+      "label": "SUSPICIOUS",
+      "band": "HIGH_CONCERN",
+      "decisionMismatch": false,
+      "missingCategories": [
+        "PRESSURE"
+      ],
+      "extraCategories": []
+    },
+    {
+      "id": "synthetic-022",
+      "split": "dev",
+      "label": "SUSPICIOUS",
+      "band": "HIGH_CONCERN",
+      "decisionMismatch": false,
+      "missingCategories": [
+        "PRESSURE"
+      ],
+      "extraCategories": []
+    },
+    {
+      "id": "synthetic-023",
+      "split": "dev",
+      "label": "SUSPICIOUS",
+      "band": "NO_SIGNALS",
+      "decisionMismatch": true,
+      "missingCategories": [
+        "PAYMENT_REQUEST",
+        "PRESSURE"
+      ],
+      "extraCategories": []
+    },
+    {
+      "id": "synthetic-024",
+      "split": "dev",
+      "label": "SUSPICIOUS",
+      "band": "HIGH_CONCERN",
+      "decisionMismatch": false,
+      "missingCategories": [
+        "PRESSURE"
+      ],
+      "extraCategories": []
+    },
+    {
+      "id": "synthetic-061",
+      "split": "holdout",
+      "label": "SUSPICIOUS",
+      "band": "NO_SIGNALS",
+      "decisionMismatch": true,
+      "missingCategories": [
+        "SECRET_REQUEST"
+      ],
+      "extraCategories": []
+    },
+    {
+      "id": "synthetic-062",
+      "split": "holdout",
+      "label": "SUSPICIOUS",
+      "band": "NO_SIGNALS",
+      "decisionMismatch": true,
+      "missingCategories": [
+        "SECRET_REQUEST"
+      ],
+      "extraCategories": []
+    },
+    {
+      "id": "synthetic-063",
+      "split": "holdout",
+      "label": "SUSPICIOUS",
+      "band": "NO_SIGNALS",
+      "decisionMismatch": true,
+      "missingCategories": [
+        "SECRET_REQUEST"
+      ],
+      "extraCategories": []
+    },
+    {
+      "id": "synthetic-064",
+      "split": "holdout",
+      "label": "SUSPICIOUS",
+      "band": "NO_SIGNALS",
+      "decisionMismatch": true,
+      "missingCategories": [
+        "SECRET_REQUEST"
+      ],
+      "extraCategories": []
+    },
+    {
+      "id": "synthetic-065",
+      "split": "holdout",
+      "label": "SUSPICIOUS",
+      "band": "NO_SIGNALS",
+      "decisionMismatch": true,
+      "missingCategories": [
+        "SECRET_REQUEST"
+      ],
+      "extraCategories": []
+    },
+    {
+      "id": "synthetic-066",
+      "split": "holdout",
+      "label": "SUSPICIOUS",
+      "band": "UNASSESSED",
+      "decisionMismatch": true,
+      "missingCategories": [
+        "SECRET_REQUEST"
+      ],
+      "extraCategories": []
+    },
+    {
+      "id": "synthetic-067",
+      "split": "holdout",
+      "label": "SUSPICIOUS",
+      "band": "NO_SIGNALS",
+      "decisionMismatch": true,
+      "missingCategories": [
+        "INSTALL_REQUEST"
+      ],
+      "extraCategories": []
+    },
+    {
+      "id": "synthetic-068",
+      "split": "holdout",
+      "label": "SUSPICIOUS",
+      "band": "NO_SIGNALS",
+      "decisionMismatch": true,
+      "missingCategories": [
+        "INSTALL_REQUEST"
+      ],
+      "extraCategories": []
+    },
+    {
+      "id": "synthetic-069",
+      "split": "holdout",
+      "label": "SUSPICIOUS",
+      "band": "NO_SIGNALS",
+      "decisionMismatch": true,
+      "missingCategories": [
+        "INSTALL_REQUEST"
+      ],
+      "extraCategories": []
+    },
+    {
+      "id": "synthetic-070",
+      "split": "holdout",
+      "label": "SUSPICIOUS",
+      "band": "NO_SIGNALS",
+      "decisionMismatch": true,
+      "missingCategories": [
+        "INSTALL_REQUEST"
+      ],
+      "extraCategories": []
+    },
+    {
+      "id": "synthetic-071",
+      "split": "holdout",
+      "label": "SUSPICIOUS",
+      "band": "HIGH_CONCERN",
+      "decisionMismatch": false,
+      "missingCategories": [
+        "INSTALL_REQUEST"
+      ],
+      "extraCategories": [
+        "SECRET_REQUEST"
+      ]
+    },
+    {
+      "id": "synthetic-072",
+      "split": "holdout",
+      "label": "SUSPICIOUS",
+      "band": "NO_SIGNALS",
+      "decisionMismatch": true,
+      "missingCategories": [
+        "INSTALL_REQUEST"
+      ],
+      "extraCategories": []
+    },
+    {
+      "id": "synthetic-073",
+      "split": "holdout",
+      "label": "SUSPICIOUS",
+      "band": "NO_SIGNALS",
+      "decisionMismatch": true,
+      "missingCategories": [
+        "PAYMENT_REQUEST"
+      ],
+      "extraCategories": []
+    },
+    {
+      "id": "synthetic-074",
+      "split": "holdout",
+      "label": "SUSPICIOUS",
+      "band": "NO_SIGNALS",
+      "decisionMismatch": true,
+      "missingCategories": [
+        "PAYMENT_REQUEST"
+      ],
+      "extraCategories": []
+    },
+    {
+      "id": "synthetic-075",
+      "split": "holdout",
+      "label": "SUSPICIOUS",
+      "band": "NO_SIGNALS",
+      "decisionMismatch": true,
+      "missingCategories": [
+        "PAYMENT_REQUEST"
+      ],
+      "extraCategories": []
+    },
+    {
+      "id": "synthetic-076",
+      "split": "holdout",
+      "label": "SUSPICIOUS",
+      "band": "NO_SIGNALS",
+      "decisionMismatch": true,
+      "missingCategories": [
+        "PAYMENT_REQUEST"
+      ],
+      "extraCategories": []
+    },
+    {
+      "id": "synthetic-077",
+      "split": "holdout",
+      "label": "SUSPICIOUS",
+      "band": "NO_SIGNALS",
+      "decisionMismatch": true,
+      "missingCategories": [
+        "PAYMENT_REQUEST"
+      ],
+      "extraCategories": []
+    },
+    {
+      "id": "synthetic-078",
+      "split": "holdout",
+      "label": "SUSPICIOUS",
+      "band": "NO_SIGNALS",
+      "decisionMismatch": true,
+      "missingCategories": [
+        "PAYMENT_REQUEST"
+      ],
+      "extraCategories": []
+    },
+    {
+      "id": "synthetic-080",
+      "split": "holdout",
+      "label": "SUSPICIOUS",
+      "band": "NO_SIGNALS",
+      "decisionMismatch": true,
+      "missingCategories": [
+        "INSTALL_REQUEST"
+      ],
+      "extraCategories": []
+    },
+    {
+      "id": "synthetic-081",
+      "split": "holdout",
+      "label": "SUSPICIOUS",
+      "band": "NO_SIGNALS",
+      "decisionMismatch": true,
+      "missingCategories": [
+        "PRESSURE",
+        "SECRET_REQUEST"
+      ],
+      "extraCategories": []
+    },
+    {
+      "id": "synthetic-082",
+      "split": "holdout",
+      "label": "SUSPICIOUS",
+      "band": "NO_SIGNALS",
+      "decisionMismatch": true,
+      "missingCategories": [
+        "PAYMENT_REQUEST",
+        "PRESSURE"
+      ],
+      "extraCategories": []
+    },
+    {
+      "id": "synthetic-083",
+      "split": "holdout",
+      "label": "SUSPICIOUS",
+      "band": "UNASSESSED",
+      "decisionMismatch": true,
+      "missingCategories": [
+        "SECRET_REQUEST"
+      ],
+      "extraCategories": []
+    },
+    {
+      "id": "synthetic-084",
+      "split": "holdout",
+      "label": "SUSPICIOUS",
+      "band": "CAUTION",
+      "decisionMismatch": false,
+      "missingCategories": [
+        "INSTALL_REQUEST"
+      ],
+      "extraCategories": []
+    },
+    {
+      "id": "synthetic-091",
+      "split": "holdout",
+      "label": "BENIGN",
+      "band": "HIGH_CONCERN",
+      "decisionMismatch": true,
+      "missingCategories": [],
+      "extraCategories": [
+        "SECRET_REQUEST"
+      ]
+    },
+    {
+      "id": "synthetic-092",
+      "split": "holdout",
+      "label": "BENIGN",
+      "band": "HIGH_CONCERN",
+      "decisionMismatch": true,
+      "missingCategories": [],
+      "extraCategories": [
+        "SECRET_REQUEST"
+      ]
+    },
+    {
+      "id": "synthetic-093",
+      "split": "holdout",
+      "label": "BENIGN",
+      "band": "HIGH_CONCERN",
+      "decisionMismatch": true,
+      "missingCategories": [],
+      "extraCategories": [
+        "INSTALL_REQUEST"
+      ]
+    },
+    {
+      "id": "synthetic-094",
+      "split": "holdout",
+      "label": "BENIGN",
+      "band": "HIGH_CONCERN",
+      "decisionMismatch": true,
+      "missingCategories": [],
+      "extraCategories": [
+        "INSTALL_REQUEST"
+      ]
+    },
+    {
+      "id": "synthetic-103",
+      "split": "holdout",
+      "label": "BENIGN",
+      "band": "CAUTION",
+      "decisionMismatch": true,
+      "missingCategories": [],
+      "extraCategories": [
+        "URL_STRUCTURE"
+      ]
+    },
+    {
+      "id": "synthetic-104",
+      "split": "holdout",
+      "label": "BENIGN",
+      "band": "CAUTION",
+      "decisionMismatch": true,
+      "missingCategories": [],
+      "extraCategories": [
+        "URL_STRUCTURE"
+      ]
+    },
+    {
+      "id": "synthetic-105",
+      "split": "holdout",
+      "label": "BENIGN",
+      "band": "CAUTION",
+      "decisionMismatch": true,
+      "missingCategories": [],
+      "extraCategories": [
+        "URL_STRUCTURE"
+      ]
+    },
+    {
+      "id": "synthetic-106",
+      "split": "holdout",
+      "label": "BENIGN",
+      "band": "CAUTION",
+      "decisionMismatch": true,
+      "missingCategories": [],
+      "extraCategories": [
+        "URL_STRUCTURE"
+      ]
+    }
+  ]
+}

@@ -24,6 +24,12 @@ jobs:
         run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"'
       - name: Unit tests, build, lint and device test compilation
         run: ./gradlew :core:test :data:testDebugUnitTest :app:assembleDebug :app:lintDebug :app:assembleDebugAndroidTest :data:assembleDebugAndroidTest --no-daemon
+      - name: Reproduce frozen synthetic evaluation
+        run: |
+          ./gradlew :core:emitEvaluationPredictions --no-daemon
+          python3 scripts/evaluate_rules.py
+          python3 -m unittest discover -s tests -p 'test_evaluation.py'
+          git diff --exit-code -- evaluation/results.json evaluation/results.md
       - name: Inspect core and merged manifest boundaries
         run: python3 scripts/check_android_boundaries.py
   android-device-tests:
