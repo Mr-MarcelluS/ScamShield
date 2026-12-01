@@ -14,8 +14,11 @@ class PrivacyManifestTest {
         @Suppress("DEPRECATION")
         val permissions = context.packageManager.getPackageInfo(context.packageName, PackageManager.GET_PERMISSIONS)
             .requestedPermissions?.toSet().orEmpty()
-        val forbidden = setOf("android.permission.INTERNET", "android.permission.READ_SMS",
+        val forbidden = setOf("android.permission.INTERNET", "android.permission.ACCESS_NETWORK_STATE", "android.permission.READ_SMS",
             "android.permission.READ_CONTACTS", "android.permission.READ_CALL_LOG", "android.permission.MANAGE_EXTERNAL_STORAGE")
         assertTrue("Forbidden installed permission", permissions.intersect(forbidden).isEmpty())
+        @Suppress("DEPRECATION")
+        val services = context.packageManager.getPackageInfo(context.packageName, PackageManager.GET_SERVICES).services.orEmpty()
+        assertTrue("Telemetry backend must not be registered", services.none { it.name.contains("TransportBackendDiscovery") })
     }
 }

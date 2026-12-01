@@ -24,3 +24,6 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.8.1")
     androidTestImplementation("androidx.room:room-testing:2.7.1")
 }
+
+dependencies { implementation("com.google.mlkit:text-recognition:16.0.1") }
+dependencies { implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.0") }

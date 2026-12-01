@@ -13,7 +13,7 @@ import kotlinx.coroutines.withContext
 import org.scamshield.core.*
 
 data class ReviewState(val text: String = "", val language: String = "en", val review: Review? = null,
-    val busy: Boolean = false, val error: Failure? = null)
+    val busy: Boolean = false, val error: Failure? = null, val source: ContentSource = ContentSource.PASTE)
 
 /** Memory only. Never put private text into SavedStateHandle, preferences or logs. */
 class ReviewViewModel(private val service: ReviewService = ReviewService()) : ViewModel() {
@@ -31,6 +31,8 @@ class ReviewViewModel(private val service: ReviewService = ReviewService()) : Vi
             state = state.copy(review = null, busy = false, error = failure)
         } else state = state.copy(text = text, review = null, busy = false, error = null)
     }
+    fun acceptDerived(text: String) { discard(); acceptText(text); state = state.copy(source = ContentSource.OCR) }
+    fun acceptShared(text: String) { discard(); acceptText(text); state = state.copy(source = ContentSource.SHARE) }
     fun language(english: Boolean) {
         operation?.cancel(); generation++
         state = state.copy(language = if (english) "en" else "other", review = null, busy = false)
@@ -40,7 +42,7 @@ class ReviewViewModel(private val service: ReviewService = ReviewService()) : Vi
         if (state.error == Failure.TOO_LARGE || state.error == Failure.INVALID_INPUT) return
         operation?.cancel()
         val current = ++generation
-        val input = AnalysisInput(state.text, state.language)
+        val input = AnalysisInput(state.text, state.language, state.source)
         state = state.copy(busy = true, error = null, review = null)
         operation = viewModelScope.launch {
             try {

@@ -149,7 +149,8 @@ data class IncidentSnapshot(
     val exposure: ExposureAnswers = ExposureAnswers(),
     val events: List<TimelineEvent> = emptyList(),
     val notes: String = "",
-    val officialReference: String = ""
+    val officialReference: String = "",
+    val contentSource: ContentSource = ContentSource.PASTE
 ) {
     init {
         require(isIncidentId(id) && createdAt >= 0 && updatedAt >= createdAt)

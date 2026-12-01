@@ -31,6 +31,7 @@ fun VaultContent(model: IncidentViewModel, authenticate: () -> Unit, lock: () ->
             Text(selected.title, style = MaterialTheme.typography.titleLarge)
             Text("Local status: ${selected.status.name.lowercase()}. This is not an official case status.")
             Text("Saved on this device at ${java.time.Instant.ofEpochMilli(selected.createdAt)}. This is not the time the original message was sent.")
+            Text("Content source: ${selected.contentSource.name.lowercase()}. OCR text is a user-confirmed derivative, not the original screenshot.")
             Text(selected.text)
             selected.assessment?.let { Text("Saved assessment: ${bandText(it.band)} (${it.rulesVersion})") }
             Text("Exposure: opened link ${selected.exposure.clicked}; shared secret ${selected.exposure.secret}; installed/remote access ${selected.exposure.installed}; paid ${selected.exposure.paid}.")
@@ -63,7 +64,7 @@ fun SaveIncidentButton(model: IncidentViewModel, review: ReviewViewModel, respon
             }
         },
         confirmButton = { TextButton(enabled = model.unlocked && !model.busy && title.isNotBlank(), onClick = {
-            model.save(title, review.state.text, review.state.review?.analysis, response.answers) {
+            model.save(title, review.state.text, review.state.review?.analysis, response.answers, review.state.source) {
                 confirm = false; title = ""; review.discard(); response.reset(); response.page = Page.VAULT
             }
         }) { Text("Save encrypted incident") } },
