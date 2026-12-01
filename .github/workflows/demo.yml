@@ -73,3 +73,13 @@ jobs:
             data/build/outputs/androidTest-results/connected/
           retention-days: 14
           if-no-files-found: error
+      - name: Preserve device failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: demo-failure-diagnostics
+          path: |
+            app/build/outputs/androidTest-results/connected/
+            data/build/outputs/androidTest-results/connected/
+            app/build/reports/androidTests/connected/
+          retention-days: 7

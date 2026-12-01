@@ -69,6 +69,7 @@ class VaultCredentialJourneyTest {
         compose.onNodeWithText(canary).assertDoesNotExist()
         compose.onNode(hasText("Local incidents") and hasClickAction()).performScrollTo().performClick()
         authenticate()
+        compose.waitUntil(10000) { compose.onAllNodesWithText(canary).fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText(canary).performScrollTo().performClick()
         compose.onNodeWithText("Saved assessment: High concern (rules-1)").assertExists()
         // Exercise the same shared-image -> selected case -> explicit preservation flow used in the demo.
@@ -80,6 +81,7 @@ class VaultCredentialJourneyTest {
         }
         compose.waitUntil(10000) { compose.onAllNodesWithText("Unsaved preview — original bytes are kept only in memory.").fetchSemanticsNodes().isNotEmpty() }
         compose.onNode(hasText("Local incidents") and hasClickAction()).performScrollTo().performClick()
+        compose.waitUntil(10000) { compose.onAllNodesWithText(canary).fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText(canary).performScrollTo().performClick()
         compose.onNodeWithText("Attach original to $canary").performScrollTo().performClick()
         compose.onNodeWithText("Save original encrypted").performClick()
