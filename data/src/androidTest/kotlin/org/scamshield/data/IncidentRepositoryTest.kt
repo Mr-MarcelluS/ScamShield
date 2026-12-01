@@ -42,6 +42,16 @@ class IncidentRepositoryTest {
         assertEquals(Outcome.Error(Failure.CONFLICT), repo.update(s.copy(updatedAt = 3)))
         assertEquals(Outcome.Error(Failure.CONFLICT), repo.update(updated))
     }
+    @Test fun archiveReopenAndReferencePreserveOriginalAssessmentAndHistory() {
+        val s = snapshot(); repo.create(CreateIncidentCommand(s)).ok()
+        assertEquals(Outcome.Error(Failure.CONFLICT), repo.update(s.copy(text = "rewritten original", updatedAt = 2)))
+        val archived = repo.update(s.copy(status = IncidentStatus.ARCHIVED, updatedAt = 2, officialReference = "USER-REPORTED-SYNTHETIC")).ok()
+        assertEquals(IncidentStatus.ARCHIVED, repo.get(s.id).ok().status)
+        val reopened = repo.update(archived.copy(status = IncidentStatus.OPEN, updatedAt = 3)).ok()
+        assertEquals(s.text, reopened.text)
+        assertEquals("USER-REPORTED-SYNTHETIC", reopened.officialReference)
+        assertEquals(IncidentStatus.OPEN, reopened.status)
+    }
     @Test fun lockedAndCrossIncidentReadsFailClosed() {
         val a = snapshot(); val b = snapshot()
         repo.create(CreateIncidentCommand(a)).ok(); repo.create(CreateIncidentCommand(b)).ok()

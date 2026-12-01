@@ -66,6 +66,45 @@ class IncidentViewModel(app: Application) : AndroidViewModel(app) {
             is Outcome.Error -> failed(result.failure)
         }
     }
+    fun updateDetails(title: String, notes: String, reference: String, exposure: ExposureAnswers, archive: Boolean) = work {
+        val current = selected ?: return@work
+        val now = maxOf(System.currentTimeMillis(), current.updatedAt + 1)
+        val next = try {
+            current.copy(title = title, notes = notes, officialReference = reference, exposure = exposure,
+                status = if (archive) IncidentStatus.ARCHIVED else IncidentStatus.OPEN, updatedAt = now,
+                events = current.events + TimelineEvent(UUID.randomUUID().toString(), EventType.NOTE, now,
+                    "User updated local incident details."))
+        } catch (_: IllegalArgumentException) { error = Failure.INVALID_INPUT; return@work }
+        when (val result = withContext(Dispatchers.IO) { repository.update(next) }) {
+            is Outcome.Error -> failed(result.failure)
+            is Outcome.Success -> { selected = result.value; load(false) }
+        }
+    }
+    fun appendEvent(note: String) = work {
+        val current = selected ?: return@work
+        if (note.isBlank() || note.length > 10000 || current.events.size >= 1000) { error = Failure.INVALID_INPUT; return@work }
+        val now = maxOf(System.currentTimeMillis(), current.updatedAt + 1)
+        val next = try { current.copy(updatedAt = now,
+            events = current.events + TimelineEvent(UUID.randomUUID().toString(), EventType.NOTE, now, note)) }
+        catch (_: IllegalArgumentException) { error = Failure.INVALID_INPUT; return@work }
+        when (val result = withContext(Dispatchers.IO) { repository.update(next) }) {
+            is Outcome.Error -> failed(result.failure)
+            is Outcome.Success -> { selected = result.value; load(false) }
+        }
+    }
+    fun deleteSelected() = work {
+        val id = selected?.id ?: return@work
+        when (val result = withContext(Dispatchers.IO) { repository.delete(id) }) {
+            is Outcome.Error -> failed(result.failure)
+            is Outcome.Success -> { selected = null; load(false) }
+        }
+    }
+    fun deleteAll() = work {
+        when (val result = withContext(Dispatchers.IO) { repository.deleteAllConfirmed() }) {
+            is Outcome.Error -> { vault.lock(); clear(); error = result.failure }
+            is Outcome.Success -> clear()
+        }
+    }
     fun backToList() { selected = null }
     fun save(title: String, text: String, assessment: AnalysisResult?, exposure: ExposureAnswers, done: () -> Unit) = work {
         val old = pendingCreate?.snapshot
@@ -89,6 +128,10 @@ class IncidentViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
     private suspend fun load(append: Boolean) {
+        when (val recovery = withContext(Dispatchers.IO) { repository.reconcileDeletions() }) {
+            is Outcome.Error -> { failed(recovery.failure); return }
+            is Outcome.Success -> Unit
+        }
         val after = if (append) cursor ?: return else null
         when (val result = withContext(Dispatchers.IO) { repository.list(after, 20) }) {
             is Outcome.Error -> failed(result.failure)

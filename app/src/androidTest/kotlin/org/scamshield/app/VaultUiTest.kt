@@ -17,6 +17,14 @@ class VaultUiTest {
         compose.onNodeWithText("Save this draft and exposure answers?").assertDoesNotExist()
         compose.onNodeWithText("Message to review").assertTextContains("Synthetic message only.")
     }
+    @Test fun destructiveResetRequiresSeparateConfirmationAndCanBeCancelled() {
+        compose.onNode(hasText("Local incidents") and hasClickAction()).performScrollTo().performClick()
+        compose.onNodeWithText("Destroy key and delete all").assertDoesNotExist()
+        compose.onNodeWithText("Delete all local data").performScrollTo().performClick()
+        compose.onNodeWithText("Permanently delete all local incidents?").assertExists()
+        compose.onNodeWithText("Cancel").performClick()
+        compose.onNodeWithText("Destroy key and delete all").assertDoesNotExist()
+    }
     @Test fun lockedVaultShowsRecoveryLimitsAndNoSavedContent() {
         compose.onNode(hasText("Local incidents") and hasClickAction()).performScrollTo().performClick()
         compose.onNodeWithText("Set up or unlock with device credential").assertExists()
