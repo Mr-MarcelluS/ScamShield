@@ -51,9 +51,10 @@ class VaultCredentialJourneyTest {
         compose.onNode(hasText("Local incidents") and hasClickAction()).performScrollTo().performClick()
         authenticate()
         compose.onNodeWithText("Review a message").performScrollTo().performClick()
-        compose.onNodeWithText("Message to review").performTextInput("Please send your OTP.")
+        compose.onNodeWithText("Message to review").performTextInput("Please send your OTP. Visit https://help.example/claim")
         compose.onNodeWithText("Analyze locally").performScrollTo().performClick()
         compose.waitUntil(5000) { compose.onAllNodesWithText("High concern").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("Link host: help.example").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Save as a local incident").performScrollTo().performClick()
         compose.onNodeWithText("Incident title (up to 120 characters)").performTextInput(canary)
         compose.onNodeWithText("Save encrypted incident").performClick()
@@ -70,6 +71,28 @@ class VaultCredentialJourneyTest {
         authenticate()
         compose.onNodeWithText(canary).performScrollTo().performClick()
         compose.onNodeWithText("Saved assessment: High concern (rules-1)").assertExists()
+        // Exercise the same shared-image -> selected case -> explicit preservation flow used in the demo.
+        compose.runOnUiThread {
+            compose.activity.startActivity(android.content.Intent(compose.activity, MainActivity::class.java)
+                .setAction(android.content.Intent.ACTION_SEND).setType("image/png")
+                .putExtra(android.content.Intent.EXTRA_STREAM, android.net.Uri.parse("content://org.scamshield.app.test.images/synthetic.png"))
+                .addFlags(android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP))
+        }
+        compose.waitUntil(10000) { compose.onAllNodesWithText("Unsaved preview — original bytes are kept only in memory.").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNode(hasText("Local incidents") and hasClickAction()).performScrollTo().performClick()
+        compose.onNodeWithText(canary).performScrollTo().performClick()
+        compose.onNodeWithText("Attach original to $canary").performScrollTo().performClick()
+        compose.onNodeWithText("Save original encrypted").performClick()
+        compose.waitUntil(10000) { compose.onAllNodesWithText("Saved originals: 1").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNode(hasText("View original 1 (", substring = true)).performScrollTo().performClick()
+        compose.waitUntil(10000) { compose.onAllNodesWithText("Saved original — displayed as a reduced preview; stored bytes are unchanged.").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("Review an export of this incident").performScrollTo().performClick()
+        compose.onNodeWithText("Prepare exact export preview").performScrollTo().performClick()
+        compose.waitUntil(10000) { compose.onAllNodesWithText("No original images included.").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("Open share chooser").performScrollTo().assertIsNotEnabled()
+        compose.onNodeWithText("I reviewed the exact contents and understand the disclosure warning.").performScrollTo().performClick()
+        compose.onNodeWithText("Open share chooser").assertIsEnabled()
+        compose.onNodeWithText("Cancel and remove temporary export").performScrollTo().performClick()
         compose.onNodeWithText("Delete all local data").performScrollTo().performClick()
         compose.onNodeWithText("Destroy key and delete all").performClick()
         compose.waitUntil(10000) { compose.onAllNodesWithText("Set up or unlock with device credential").fetchSemanticsNodes().isNotEmpty() }
