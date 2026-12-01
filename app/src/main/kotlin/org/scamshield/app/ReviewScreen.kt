@@ -16,20 +16,29 @@ import androidx.compose.ui.unit.dp
 import org.scamshield.core.*
 
 @Composable
-fun ReviewScreen(model: ReviewViewModel) {
+fun ReviewScreen(model: ReviewViewModel, response: ResponseViewModel) {
     MaterialTheme {
         Surface(Modifier.fillMaxSize()) {
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text("ScamShield", style = MaterialTheme.typography.headlineLarge, modifier = Modifier.semantics { heading() })
                 Text("Review locally. Nothing is sent or saved. Independent project; no government affiliation.")
-                ReviewContent(model)
+                OutlinedButton(onClick = { response.page = Page.REVIEW }, modifier = Modifier.fillMaxWidth()) { Text("Review a message") }
+                Button(onClick = { response.page = Page.EXPOSURE }, modifier = Modifier.fillMaxWidth()) { Text("I need help now") }
+                when (response.page) {
+                    Page.REVIEW -> {
+                        ReviewContent(model) { model.discard(); response.reset() }
+                        OutlinedButton(onClick = { response.page = Page.EXPOSURE }, modifier = Modifier.fillMaxWidth()) { Text("What happened next?") }
+                    }
+                    Page.EXPOSURE -> ExposureContent(response)
+                    Page.GUIDANCE -> GuidanceContent(response)
+                }
             }
         }
     }
 }
 
 @Composable
-fun ReviewContent(model: ReviewViewModel) {
+fun ReviewContent(model: ReviewViewModel, discard: () -> Unit = model::discard) {
     val state = model.state
     OutlinedTextField(value = state.text, onValueChange = model::acceptText, label = { Text("Message to review") },
         modifier = Modifier.fillMaxWidth(), minLines = 4, maxLines = 9,
@@ -42,7 +51,7 @@ fun ReviewContent(model: ReviewViewModel) {
     Button(onClick = model::analyze, enabled = !state.busy && state.error !in listOf(Failure.TOO_LARGE, Failure.INVALID_INPUT), modifier = Modifier.fillMaxWidth()) {
         Text(if (state.busy) "Reviewing…" else "Analyze locally")
     }
-    OutlinedButton(onClick = model::discard, modifier = Modifier.fillMaxWidth()) { Text("Discard draft") }
+    OutlinedButton(onClick = discard, modifier = Modifier.fillMaxWidth()) { Text("Discard draft") }
     state.review?.let { review ->
         Text(bandText(review.analysis.band), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading(); liveRegion = LiveRegionMode.Polite })
         Text("Coverage: ${review.analysis.coverage.name.lowercase()}")
