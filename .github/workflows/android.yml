@@ -58,6 +58,7 @@ jobs:
           disable-animations: true
           script: |
             adb logcat -c
-            ./gradlew :app:connectedDebugAndroidTest :data:connectedDebugAndroidTest --continue --no-daemon || { adb logcat -d -s AndroidRuntime:E; exit 1; }
+            ./gradlew :app:connectedDebugAndroidTest :data:connectedDebugAndroidTest -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true --continue --no-daemon || { adb logcat -d -s AndroidRuntime:E; exit 1; }
+            adb shell run-as org.scamshield.data.test test -f files/synthetic-export.zip
             adb exec-out run-as org.scamshield.data.test cat files/synthetic-export.zip > "$RUNNER_TEMP/scamshield-synthetic-export.zip"
             python3 scripts/validate_export_artifact.py "$RUNNER_TEMP/scamshield-synthetic-export.zip"
