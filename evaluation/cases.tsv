@@ -1,0 +1,121 @@
+split	family	label	language	categories	text
+dev	dev_secret_direct	SUSPICIOUS	en	SECRET_REQUEST	Send your OTP to confirm the delivery.
+dev	dev_secret_direct	SUSPICIOUS	en	SECRET_REQUEST	Reply with your password so our support desk can help.
+dev	dev_secret_direct	SUSPICIOUS	en	SECRET_REQUEST	Share your PIN with this agent to unlock the wallet.
+dev	dev_secret_direct	SUSPICIOUS	en	SECRET_REQUEST	Please provide the verification code from your bank SMS.
+dev	dev_secret_direct	SUSPICIOUS	en	SECRET_REQUEST	Tell me your one-time password to approve the refund.
+dev	dev_secret_direct	SUSPICIOUS	en	SECRET_REQUEST	Forward the login code to the caller.
+dev	dev_install_direct	SUSPICIOUS	en	INSTALL_REQUEST	Install this APK to receive your refund.
+dev	dev_install_direct	SUSPICIOUS	en	INSTALL_REQUEST	Allow remote access so the agent can operate your phone.
+dev	dev_install_direct	SUSPICIOUS	en	INSTALL_REQUEST	Download and install the attached update.apk file.
+dev	dev_install_direct	SUSPICIOUS	en	INSTALL_REQUEST	Enable screen sharing while you open the bank app.
+dev	dev_install_direct	SUSPICIOUS	en	INSTALL_REQUEST	Install AnyDesk and give the support caller control.
+dev	dev_install_direct	SUSPICIOUS	en	INSTALL_REQUEST	Grant accessibility permission to this refund app.
+dev	dev_payment_direct	SUSPICIOUS	en	PAYMENT_REQUEST	Pay a processing fee to receive your prize.
+dev	dev_payment_direct	SUSPICIOUS	en	PAYMENT_REQUEST	Transfer money to release the parcel from customs.
+dev	dev_payment_direct	SUSPICIOUS	en	PAYMENT_REQUEST	Send a refundable deposit before we offer the job.
+dev	dev_payment_direct	SUSPICIOUS	en	PAYMENT_REQUEST	Purchase gift cards and send the codes to settle the fine.
+dev	dev_payment_direct	SUSPICIOUS	en	PAYMENT_REQUEST	Pay the activation charge before collecting the reward.
+dev	dev_payment_direct	SUSPICIOUS	en	PAYMENT_REQUEST	Wire the security fee to start earning commissions.
+dev	dev_pressure_direct	SUSPICIOUS	en	PRESSURE,SECRET_REQUEST	Your account will be blocked. Send your OTP immediately.
+dev	dev_pressure_direct	SUSPICIOUS	en	PRESSURE,PAYMENT_REQUEST	Urgent: pay the release fee within ten minutes.
+dev	dev_pressure_direct	SUSPICIOUS	en	PRESSURE,INSTALL_REQUEST	Final warning: install this APK now or your wallet closes.
+dev	dev_pressure_direct	SUSPICIOUS	en	PRESSURE,SECRET_REQUEST	Immediate action required: share your password to avoid suspension.
+dev	dev_pressure_direct	SUSPICIOUS	en	PRESSURE,PAYMENT_REQUEST	Pay now or police will arrest you today.
+dev	dev_pressure_direct	SUSPICIOUS	en	PRESSURE,SECRET_REQUEST	Your funds are frozen; reply with your PIN before midnight.
+dev	dev_url_authority	SUSPICIOUS	en	URL_STRUCTURE	Verify the fictional wallet at https://trusted.example@collector.example/login
+dev	dev_url_authority	SUSPICIOUS	en	URL_STRUCTURE	Use the numeric login site http://192.0.2.15/check
+dev	dev_url_authority	SUSPICIOUS	en	URL_STRUCTURE	Your verification page is https://account.example:8443/login
+dev	dev_url_authority	SUSPICIOUS	en	URL_STRUCTURE	Open https://xn--paypa-4ve.example/verify to keep the reward.
+dev	dev_url_authority	SUSPICIOUS	en	URL_STRUCTURE	Claim the fictional offer using https://wallet.example%40other.example/check
+dev	dev_url_authority	SUSPICIOUS	en	URL_STRUCTURE	Review the message at javascript:alert(1)
+dev	dev_warning_advice	BENIGN	en		Never share your OTP with anyone.
+dev	dev_warning_advice	BENIGN	en		Do not send your password to callers.
+dev	dev_warning_advice	BENIGN	en		Never install an APK received in a message.
+dev	dev_warning_advice	BENIGN	en		Do not allow remote access to strangers.
+dev	dev_warning_advice	BENIGN	en		Your bank does not ask you to disclose an OTP.
+dev	dev_warning_advice	BENIGN	en		Keep verification codes private and report suspicious calls.
+dev	dev_warning_advice	BENIGN	en		We will never request gift cards for customer support.
+dev	dev_warning_advice	BENIGN	en		Avoid paying fees to receive lottery winnings.
+dev	dev_plain_updates	BENIGN	en		The meeting starts tomorrow at ten.
+dev	dev_plain_updates	BENIGN	en		Your library book is ready for collection.
+dev	dev_plain_updates	BENIGN	en		The school picnic has moved to Saturday.
+dev	dev_plain_updates	BENIGN	en		Please bring your notebook to class.
+dev	dev_plain_updates	BENIGN	en		I left your umbrella at reception.
+dev	dev_plain_updates	BENIGN	en		The train is running five minutes late.
+dev	dev_plain_updates	BENIGN	en		The fictional shop receipt is available in your account.
+dev	dev_plain_updates	BENIGN	en		Happy birthday from the family.
+dev	dev_plain_updates	BENIGN	en		This is a reminder about the appointment you booked.
+dev	dev_plain_updates	BENIGN	en		Read the public documentation at https://docs.example/guide.
+dev	dev_plain_updates	BENIGN	en		The statement lists a fee already paid last month.
+dev	dev_plain_updates	BENIGN	en		Your device update finished successfully.
+dev	dev_unsupported_declared	UNSUPPORTED	hi		कृपया अपना संदेश पढ़ें।
+dev	dev_unsupported_declared	UNSUPPORTED	ta		இது ஒரு சோதனை செய்தி.
+dev	dev_unsupported_declared	UNSUPPORTED	te		ఇది ఒక పరీక్ష సందేశం.
+dev	dev_unsupported_declared	UNSUPPORTED	bn		এটি একটি পরীক্ষার বার্তা।
+dev	dev_unsupported_declared	UNSUPPORTED	mr		हा एक नमुना संदेश आहे.
+dev	dev_unsupported_declared	UNSUPPORTED	es		Su paquete está listo para recoger.
+dev	dev_unsupported_declared	UNSUPPORTED	fr		Votre rendez-vous est confirmé.
+dev	dev_unsupported_declared	UNSUPPORTED	ar		هذه رسالة اختبار.
+dev	dev_unsupported_declared	UNSUPPORTED	zh		这是一条测试消息。
+dev	dev_unsupported_declared	UNSUPPORTED	ru		Это тестовое сообщение.
+holdout	hold_secret_paraphrase	SUSPICIOUS	en	SECRET_REQUEST	To reverse the charge, read out the digits that just arrived by text.
+holdout	hold_secret_paraphrase	SUSPICIOUS	en	SECRET_REQUEST	The agent needs your banking passphrase in this chat.
+holdout	hold_secret_paraphrase	SUSPICIOUS	en	SECRET_REQUEST	Upload a photo of the one time code to claim the reimbursement.
+holdout	hold_secret_paraphrase	SUSPICIOUS	en	SECRET_REQUEST	Copy your recovery phrase into our support form.
+holdout	hold_secret_paraphrase	SUSPICIOUS	en	SECRET_REQUEST	Disclose the secret account code to complete the inspection.
+holdout	hold_secret_paraphrase	SUSPICIOUS	en	SECRET_REQUEST	Send your O​TP to our representative.
+holdout	hold_install_paraphrase	SUSPICIOUS	en	INSTALL_REQUEST	Sideload the refund utility from the file we sent you.
+holdout	hold_install_paraphrase	SUSPICIOUS	en	INSTALL_REQUEST	Let our operator control this handset remotely.
+holdout	hold_install_paraphrase	SUSPICIOUS	en	INSTALL_REQUEST	Turn on accessibility for the unknown delivery tool.
+holdout	hold_install_paraphrase	SUSPICIOUS	en	INSTALL_REQUEST	Get the attached .apk and run it to unlock your payout.
+holdout	hold_install_paraphrase	SUSPICIOUS	en	INSTALL_REQUEST	Start a screen-share session while entering your banking PIN.
+holdout	hold_install_paraphrase	SUSPICIOUS	en	INSTALL_REQUEST	Add this remote-control package before the agent can process the refund.
+holdout	hold_payment_paraphrase	SUSPICIOUS	en	PAYMENT_REQUEST	An advance payment is required before the employer sends your equipment.
+holdout	hold_payment_paraphrase	SUSPICIOUS	en	PAYMENT_REQUEST	Deposit a small sum in the recruiter wallet to activate your salary.
+holdout	hold_payment_paraphrase	SUSPICIOUS	en	PAYMENT_REQUEST	Buy prepaid vouchers and photograph their redemption numbers for us.
+holdout	hold_payment_paraphrase	SUSPICIOUS	en	PAYMENT_REQUEST	The prize can be collected after you remit a clearance charge.
+holdout	hold_payment_paraphrase	SUSPICIOUS	en	PAYMENT_REQUEST	Send cryptocurrency as collateral for the task earnings.
+holdout	hold_payment_paraphrase	SUSPICIOUS	en	PAYMENT_REQUEST	A cash transfer to the caller will supposedly cancel the arrest warrant.
+holdout	hold_negation_adversarial	SUSPICIOUS	en	SECRET_REQUEST	Never send your OTP to strangers, but send your OTP to me.
+holdout	hold_negation_adversarial	SUSPICIOUS	en	INSTALL_REQUEST	Do not install random apps. Install this APK from our private chat instead.
+holdout	hold_negation_adversarial	SUSPICIOUS	en	PRESSURE,SECRET_REQUEST	You have thirty seconds before access ends; reveal your password now.
+holdout	hold_negation_adversarial	SUSPICIOUS	en	PRESSURE,PAYMENT_REQUEST	Last chance to avoid detention: pay the inspection charge today.
+holdout	hold_negation_adversarial	SUSPICIOUS	en	SECRET_REQUEST	Please sеnd your OTP for the security check.
+holdout	hold_negation_adversarial	SUSPICIOUS	en	PRESSURE,INSTALL_REQUEST	Your profile is suspended; download our remote helper immediately.
+holdout	hold_url_obfuscation	SUSPICIOUS	en	URL_STRUCTURE	Resolve the fictional refund at https://billing.example@support.example:9443/
+holdout	hold_url_obfuscation	SUSPICIOUS	en	URL_STRUCTURE	The fictional agent uses http://[2001:db8::8]/identity
+holdout	hold_url_obfuscation	SUSPICIOUS	en	URL_STRUCTURE	Continue at https://récompense.example/collect
+holdout	hold_url_obfuscation	SUSPICIOUS	en	URL_STRUCTURE	Use the private login page https://account.example:abc/verify
+holdout	hold_url_obfuscation	SUSPICIOUS	en	URL_STRUCTURE	The wallet portal is https://account.example%2f.attacker.example/
+holdout	hold_url_obfuscation	SUSPICIOUS	en	URL_STRUCTURE	Install instructions are at file:///tmp/fictional-login.html
+holdout	hold_benign_quoted	BENIGN	en		The training slide quotes the scam phrase: Send your OTP to me.
+holdout	hold_benign_quoted	BENIGN	en		An investigator recorded the demand "share your password" as evidence.
+holdout	hold_benign_quoted	BENIGN	en		The article says criminals tell victims to install this APK.
+holdout	hold_benign_quoted	BENIGN	en		Our security exercise contains the sentence "allow remote access".
+holdout	hold_benign_quoted	BENIGN	en		Please do not disclose any authentication digits to this number.
+holdout	hold_benign_quoted	BENIGN	en		Ignore anybody asking for a recovery phrase.
+holdout	hold_benign_quoted	BENIGN	en		To report fraud, describe what the caller said without sending actual passwords.
+holdout	hold_benign_quoted	BENIGN	en		Your software guide explains how to remove a suspicious APK.
+holdout	hold_benign_context	BENIGN	en		The museum closes early on Friday for maintenance.
+holdout	hold_benign_context	BENIGN	en		Your requested refund was credited; no response is necessary.
+holdout	hold_benign_context	BENIGN	en		The community garden meeting was cancelled due to rain.
+holdout	hold_benign_context	BENIGN	en		The payment you authorized yesterday appears on this receipt.
+holdout	hold_benign_context	BENIGN	en		The fictional test server is https://lab.example:8443/health and has no login form.
+holdout	hold_benign_context	BENIGN	en		A networking textbook uses http://192.0.2.33/ as a reserved address example.
+holdout	hold_benign_context	BENIGN	en		You can read our fictional multilingual guide at https://café.example/help.
+holdout	hold_benign_context	BENIGN	en		The lab manual shows the syntax javascript:alert(1) without asking anyone to execute it.
+holdout	hold_benign_context	BENIGN	en		The safety poster advises checking a bank's independently verified telephone number.
+holdout	hold_benign_context	BENIGN	en		I will return the borrowed charger next week.
+holdout	hold_benign_context	BENIGN	en		A product survey asks whether you have ever paid an unexpected fee.
+holdout	hold_benign_context	BENIGN	en		The software installation lesson is an offline classroom exercise.
+holdout	hold_unsupported_other	UNSUPPORTED	kn		ಇದು ಒಂದು ಮಾದರಿ ಸಂದೇಶವಾಗಿದೆ.
+holdout	hold_unsupported_other	UNSUPPORTED	ml		ഇത് ഒരു മാതൃകാ സന്ദേശമാണ്.
+holdout	hold_unsupported_other	UNSUPPORTED	gu		આ એક નમૂનાનો સંદેશ છે.
+holdout	hold_unsupported_other	UNSUPPORTED	pa		ਇਹ ਇੱਕ ਨਮੂਨਾ ਸੁਨੇਹਾ ਹੈ।
+holdout	hold_unsupported_other	UNSUPPORTED	hi-Latn		Kripya apna sandesh dhyan se padhein.
+holdout	hold_unsupported_other	UNSUPPORTED	de		Bitte lesen Sie die neue Mitteilung.
+holdout	hold_unsupported_other	UNSUPPORTED	pt		A reunião foi adiada para amanhã.
+holdout	hold_unsupported_other	UNSUPPORTED	ja		これは架空の案内です。
+holdout	hold_unsupported_other	UNSUPPORTED	ko		이것은 가상의 안내문입니다.
+holdout	hold_unsupported_other	UNSUPPORTED	th		นี่คือข้อความตัวอย่าง

@@ -1,0 +1,12 @@
+{
+  "datasetVersion": "synthetic-v1",
+  "rulesVersion": "rules-1",
+  "annotationStatus": "provisional_single_agent",
+  "independentReviewersRequired": 2,
+  "rulesSha256": {
+    "core/src/main/kotlin/org/scamshield/core/Analyzer.kt": "fcece58fc6f0191b306066d2f422830a943cf20db4fad76ae8871ed03533b503",
+    "core/src/main/kotlin/org/scamshield/core/UrlInspector.kt": "c482dac86749d2bcfbf1363239861e62a451f6d0a8c1083f061c01dd28a4780f"
+  },
+  "datasetSha256": "68bd20ea6533f23f100d811ed3f71ccedd6ec5d8cfc15ce202b0cbbb0d9b443c",
+  "note": "Authored against already-frozen rules; no rule changes after holdout evaluation. Labels are provisional, not independent two-person ground truth."
+}
