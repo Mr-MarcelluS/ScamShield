@@ -11,6 +11,7 @@ android {
         versionName = "0.1.0-dev"
     }
     buildFeatures { compose = true }
+    sourceSets["main"].assets.srcDir(rootProject.file("contracts"))
     compileOptions { sourceCompatibility = JavaVersion.VERSION_21; targetCompatibility = JavaVersion.VERSION_21 }
 }
 kotlin { jvmToolchain(21) }
