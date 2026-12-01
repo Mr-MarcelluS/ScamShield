@@ -19,7 +19,7 @@ jobs:
       - name: Install pinned SDK packages
         run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"'
       - name: Unit tests, build, lint and device test compilation
-        run: ./gradlew :core:test :app:assembleDebug :app:lintDebug :app:assembleDebugAndroidTest :data:assembleDebugAndroidTest --no-daemon
+        run: ./gradlew :core:test :data:testDebugUnitTest :app:assembleDebug :app:lintDebug :app:assembleDebugAndroidTest :data:assembleDebugAndroidTest --no-daemon
       - name: Inspect core and merged manifest boundaries
         run: python3 scripts/check_android_boundaries.py
   android-device-tests:
