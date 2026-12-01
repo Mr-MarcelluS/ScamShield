@@ -16,6 +16,10 @@ object BundledOcr {
         if (preview.isRecycled || preview.width.toLong() * preview.height > 4_000_000) {
             continuation.resume(Outcome.Error(Failure.TOO_LARGE)); return@suspendCancellableCoroutine
         }
+        // ML Kit requires both dimensions to be at least 32 pixels; offer manual transcription.
+        if (preview.width < 32 || preview.height < 32) {
+            continuation.resume(Outcome.Error(Failure.EMPTY_INPUT)); return@suspendCancellableCoroutine
+        }
         val bitmap = preview.copy(Bitmap.Config.ARGB_8888, false)
         if (bitmap == null) { continuation.resume(Outcome.Error(Failure.INVALID_INPUT)); return@suspendCancellableCoroutine }
         val recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
