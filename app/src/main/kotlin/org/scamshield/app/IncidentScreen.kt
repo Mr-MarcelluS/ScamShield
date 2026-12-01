@@ -4,12 +4,14 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import org.scamshield.core.*
 
 @Composable
 fun VaultContent(model: IncidentViewModel, authenticate: () -> Unit) {
+    var confirmDeleteAll by remember { mutableStateOf(false) }
     Text("Local incidents", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
     Text("Cases stay on this installation. Uninstalling, losing the device or losing its encryption key can permanently remove access. No cloud recovery is available.")
     model.error?.let { Text(vaultFailureText(it), color = MaterialTheme.colorScheme.error) }
@@ -32,10 +34,17 @@ fun VaultContent(model: IncidentViewModel, authenticate: () -> Unit) {
             Text(selected.text)
             selected.assessment?.let { Text("Saved assessment: ${bandText(it.band)} (${it.rulesVersion})") }
             Text("Exposure: opened link ${selected.exposure.clicked}; shared secret ${selected.exposure.secret}; installed/remote access ${selected.exposure.installed}; paid ${selected.exposure.paid}.")
+            key(selected.id, selected.updatedAt) { IncidentEditor(model, selected) }
             OutlinedButton(onClick = model::backToList) { Text("Back to incidents") }
         }
     }
     if (model.busy) Text("Working locally…")
+    OutlinedButton(onClick = { confirmDeleteAll = true }, enabled = !model.busy) { Text("Delete all local data") }
+    if (confirmDeleteAll) AlertDialog(onDismissRequest = { confirmDeleteAll = false },
+        title = { Text("Permanently delete all local incidents?") },
+        text = { Text("This destroys the vault encryption key and deletes local records. It cannot recover a lost key or remove copies already exported to other apps. Source screenshots in your gallery are unaffected. This action cannot be undone.") },
+        confirmButton = { TextButton(onClick = { confirmDeleteAll = false; model.deleteAll() }) { Text("Destroy key and delete all") } },
+        dismissButton = { TextButton(onClick = { confirmDeleteAll = false }) { Text("Cancel") } })
 }
 
 @Composable
@@ -69,4 +78,49 @@ fun vaultFailureText(failure: Failure): String = when (failure) {
     Failure.STORAGE_FULL -> "The device has insufficient storage. No other incident was removed."
     Failure.TOO_LARGE -> "This incident exceeds the supported storage limit."
     else -> "The local operation could not finish. Check your input or storage and try again."
+}
+
+
+@Composable
+private fun IncidentEditor(model: IncidentViewModel, incident: IncidentSnapshot) {
+    var title by remember { mutableStateOf(incident.title) }
+    var notes by remember { mutableStateOf(incident.notes) }
+    var reference by remember { mutableStateOf(incident.officialReference) }
+    var exposure by remember { mutableStateOf(incident.exposure) }
+    var archive by remember { mutableStateOf(incident.status == IncidentStatus.ARCHIVED) }
+    var eventNote by remember { mutableStateOf("") }
+    var confirmDelete by remember { mutableStateOf(false) }
+    OutlinedTextField(title, { if (it.codePointCount(0, it.length) <= 120) title = it }, label = { Text("Local incident title") })
+    OutlinedTextField(notes, { if (it.length <= 10000) notes = it }, label = { Text("Private local notes") })
+    OutlinedTextField(reference, { if (it.length <= 200) reference = it }, label = { Text("Official reference (entered by you; not verified)") })
+    Text("Update exposure answers. Each saved change adds a device-timestamped timeline event.")
+    listOf("Clicked link" to exposure.clicked, "Shared secret" to exposure.secret,
+        "Installed/remote access" to exposure.installed, "Paid" to exposure.paid).forEachIndexed { index, (label, value) ->
+        Text(label)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Answer.entries.forEach { answer ->
+                FilterChip(selected = value == answer, onClick = {
+                    exposure = when (index) {
+                        0 -> exposure.copy(clicked = answer)
+                        1 -> exposure.copy(secret = answer)
+                        2 -> exposure.copy(installed = answer)
+                        else -> exposure.copy(paid = answer)
+                    }
+                }, label = { Text(if (answer == Answer.UNKNOWN) "Not sure" else answer.name.lowercase().replaceFirstChar { it.uppercase() }) })
+            }
+        }
+    }
+    FilterChip(selected = archive, onClick = { archive = !archive }, label = { Text("Archived locally (keeps this incident)") })
+    Button(onClick = { model.updateDetails(title, notes, reference, exposure, archive) }, enabled = !model.busy && title.isNotBlank()) { Text("Save detail changes") }
+    Text("Timeline", style = MaterialTheme.typography.titleLarge)
+    Text("Times below are when this device recorded an event. Statements in notes are user-reported, not independently verified. The saved assessment version is retained.")
+    incident.events.forEach { event -> Text("${java.time.Instant.ofEpochMilli(event.at)} — ${event.type.name.lowercase().replace('_', ' ')}${if (event.note.isEmpty()) "" else ": ${event.note}"}") }
+    OutlinedTextField(eventNote, { if (it.length <= 10000) eventNote = it }, label = { Text("Append a user-reported timeline note") })
+    OutlinedButton(onClick = { model.appendEvent(eventNote) }, enabled = !model.busy && eventNote.isNotBlank()) { Text("Append note") }
+    OutlinedButton(onClick = { confirmDelete = true }, enabled = !model.busy) { Text("Delete this incident") }
+    if (confirmDelete) AlertDialog(onDismissRequest = { confirmDelete = false },
+        title = { Text("Delete this local incident?") },
+        text = { Text("Archive keeps the incident; deletion removes its local record and key reference. Exported copies and source screenshots cannot be recalled or removed. Deletion cannot be undone.") },
+        confirmButton = { TextButton(onClick = { confirmDelete = false; model.deleteSelected() }) { Text("Delete permanently") } },
+        dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text("Cancel") } })
 }

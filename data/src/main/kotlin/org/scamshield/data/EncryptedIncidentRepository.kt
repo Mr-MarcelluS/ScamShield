@@ -93,6 +93,8 @@ class EncryptedIncidentRepository(
         database.runInTransaction(Callable {
             val row = dao.find(snapshot.id) ?: throw Rejected(Failure.NOT_FOUND)
             val previous = decode(row)
+            if (snapshot.text != previous.snapshot.text || snapshot.assessment != previous.snapshot.assessment)
+                throw Rejected(Failure.CONFLICT)
             if (snapshot.createdAt != previous.snapshot.createdAt || snapshot.updatedAt <= previous.snapshot.updatedAt)
                 throw Rejected(Failure.CONFLICT)
             if (snapshot.events.take(previous.snapshot.events.size) != previous.snapshot.events) throw Rejected(Failure.CONFLICT)
