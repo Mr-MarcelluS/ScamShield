@@ -16,12 +16,16 @@ class MainActivity : ComponentActivity() {
         review = ViewModelProvider(this)[ReviewViewModel::class.java]
         // Restored activities must not reload private content from an old share intent.
         if (savedInstanceState == null) acceptIntent(intent)
-        else intent = Intent(this, MainActivity::class.java).setAction(Intent.ACTION_MAIN)
+        else intent = sanitizedIntent(intent)
         setContent { ReviewScreen(review) }
     }
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         acceptIntent(intent)
+    }
+    private fun sanitizedIntent(source: Intent): Intent = Intent(source).apply {
+        replaceExtras(null as Bundle?)
+        clipData = null
     }
     private fun acceptIntent(incoming: Intent) {
         if (incoming.action == Intent.ACTION_SEND) {
@@ -37,6 +41,8 @@ class MainActivity : ComponentActivity() {
             } catch (_: RuntimeException) { review.reject(Failure.INVALID_INPUT) }
         } else if (incoming.action != Intent.ACTION_MAIN) review.reject(Failure.INVALID_INPUT)
         // Retain no original private extras in the activity's current intent.
-        intent = Intent(this, MainActivity::class.java).setAction(Intent.ACTION_MAIN)
+        intent = sanitizedIntent(intent)
+        incoming.replaceExtras(null as Bundle?)
+        incoming.clipData = null
     }
 }
