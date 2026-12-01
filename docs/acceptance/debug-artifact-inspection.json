@@ -1,0 +1,50 @@
+{
+  "apkSha256": "47f495638c7125ab6cd1ff1e72ac9bc3239d34233d2e575f3bbde4ee3977c1a2",
+  "bytes": 62842199,
+  "certificateSha256": "9e8d377004c9874a2454fb8b8f83bbe9218985535565330eb3d84f5d1e4796fb",
+  "signatureVerified": true,
+  "zip16KiBAlignment": true,
+  "nativeLoadAlignments": {
+    "lib/arm64-v8a/libandroidx.graphics.path.so": [
+      16384,
+      16384,
+      16384
+    ],
+    "lib/arm64-v8a/libmlkit_google_ocr_pipeline.so": [
+      16384,
+      16384,
+      16384
+    ],
+    "lib/armeabi-v7a/libandroidx.graphics.path.so": [
+      16384,
+      16384,
+      16384
+    ],
+    "lib/armeabi-v7a/libmlkit_google_ocr_pipeline.so": [
+      4096,
+      4096,
+      4096
+    ],
+    "lib/x86/libandroidx.graphics.path.so": [
+      16384,
+      16384,
+      16384
+    ],
+    "lib/x86/libmlkit_google_ocr_pipeline.so": [
+      4096,
+      4096,
+      4096
+    ],
+    "lib/x86_64/libandroidx.graphics.path.so": [
+      16384,
+      16384,
+      16384
+    ],
+    "lib/x86_64/libmlkit_google_ocr_pipeline.so": [
+      16384,
+      16384,
+      16384
+    ]
+  },
+  "limitation": "Static debug-artifact inspection; not production signing, physical 16KiB execution or release approval."
+}

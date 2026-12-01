@@ -31,7 +31,10 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_evaluation.py'
           git diff --exit-code -- evaluation/results.json evaluation/results.md
       - name: Inspect core and merged manifest boundaries
-        run: python3 scripts/check_android_boundaries.py
+        run: |
+          python3 scripts/check_release_readiness.py
+          python3 scripts/check_android_boundaries.py
+          python3 scripts/verify_android_artifact.py app/build/outputs/apk/debug/app-debug.apk
   android-device-tests:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -58,6 +61,7 @@ jobs:
           disable-animations: true
           script: |
             adb logcat -c
-            ./gradlew :app:connectedDebugAndroidTest :data:connectedDebugAndroidTest --continue --no-daemon || { adb logcat -d -s AndroidRuntime:E; exit 1; }
+            ./gradlew :app:connectedDebugAndroidTest :data:connectedDebugAndroidTest -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true -Pandroid.testInstrumentationRunnerArguments.scamshieldDisposableEmulator=true --continue --no-daemon || { adb logcat -d -s AndroidRuntime:E; exit 1; }
+            adb shell run-as org.scamshield.data.test test -f files/synthetic-export.zip
             adb exec-out run-as org.scamshield.data.test cat files/synthetic-export.zip > "$RUNNER_TEMP/scamshield-synthetic-export.zip"
             python3 scripts/validate_export_artifact.py "$RUNNER_TEMP/scamshield-synthetic-export.zip"
