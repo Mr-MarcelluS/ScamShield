@@ -1,7 +1,11 @@
 name: Android checks
 on:
   push:
+    branches: [main]
   pull_request:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -33,6 +37,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Install export contract validator
+        run: python3 -m pip install -r requirements-dev.txt
       - name: Enable runner KVM access
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -47,3 +53,5 @@ jobs:
           script: |
             adb logcat -c
             ./gradlew :app:connectedDebugAndroidTest :data:connectedDebugAndroidTest --continue --no-daemon || { adb logcat -d -s AndroidRuntime:E; exit 1; }
+            adb exec-out run-as org.scamshield.data.test cat files/synthetic-export.zip > "$RUNNER_TEMP/scamshield-synthetic-export.zip"
+            python3 scripts/validate_export_artifact.py "$RUNNER_TEMP/scamshield-synthetic-export.zip"

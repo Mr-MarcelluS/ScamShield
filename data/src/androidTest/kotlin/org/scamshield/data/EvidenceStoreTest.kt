@@ -30,7 +30,7 @@ class EvidenceStoreTest {
         vault = EvidenceCipher()
         repo = EncryptedIncidentRepository(db, vault, { EvidenceStore.removeIncident(root, it) }, { EvidenceStore.removeAll(root) })
         store = EvidenceStore(db, vault, repo, root)
-        incident = IncidentSnapshot(UUID.randomUUID().toString(), "synthetic", 1, 1)
+        incident = IncidentSnapshot(UUID.randomUUID().toString(), "PRIVATE_TITLE", 1, 1, text = "PRIVATE_MESSAGE", notes = "PRIVATE_NOTES", officialReference = "PRIVATE_REFERENCE")
         repo.create(CreateIncidentCommand(incident)).ok()
     }
     @After fun cleanup() { db.close(); root.deleteRecursively() }
@@ -96,6 +96,38 @@ class EvidenceStoreTest {
         assertEquals(Outcome.Error(Failure.STORAGE_FULL), broken.save(incident.id, UUID.randomUUID().toString(), image, 2))
         assertTrue(store.list(incident.id).ok().isEmpty())
         store.reconcileStaging().ok(); image.close()
+    }
+    @Test fun reviewedExportContainsOnlyRedactedSummaryAndSelectedOriginal() {
+        val image = ImageInput.validate(png()).ok()
+        val selected = UUID.randomUUID().toString(); val omitted = UUID.randomUUID().toString()
+        store.save(incident.id, selected, image, 2).ok(); store.save(incident.id, omitted, image, 3).ok()
+        val defaultText = ReviewedExporter.defaultSummary(repo.get(incident.id).ok())
+        listOf("PRIVATE_TITLE", "PRIVATE_MESSAGE", "PRIVATE_NOTES", "PRIVATE_REFERENCE").forEach { assertFalse(defaultText.contains(it)) }
+        val exportRoot = File(root.parentFile, "synthetic-exports-${UUID.randomUUID()}")
+        try {
+            val exporter = ReviewedExporter(repo, store, vault, exportRoot)
+            val prepared = exporter.prepare(incident.id, "Reviewed REDACTED summary", setOf(selected), 4).ok()
+            val content = mutableMapOf<String, ByteArray>()
+            java.util.zip.ZipInputStream(prepared.archive.inputStream()).use { zip ->
+                while (true) { val entry = zip.nextEntry ?: break; content[entry.name] = zip.readBytes(); zip.closeEntry() }
+            }
+            assertEquals(setOf("summary.txt", "manifest.json", "evidence_$selected.png"), content.keys)
+            assertEquals("Reviewed REDACTED summary", content.getValue("summary.txt").toString(Charsets.UTF_8))
+            val manifest = ContractJson.format.decodeFromString(ExportManifest.serializer(), content.getValue("manifest.json").toString(Charsets.UTF_8))
+            assertEquals(ImageInput.digest(content.getValue("summary.txt")), manifest.summary.sha256)
+            assertEquals(ImageInput.digest(content.getValue("evidence_$selected.png")), manifest.evidence.single().sha256)
+            assertFalse(content.getValue("manifest.json").toString(Charsets.UTF_8).contains("wrappedKey"))
+            assertFalse(content.getValue("manifest.json").toString(Charsets.UTF_8).contains(exportRoot.absolutePath))
+            // Dedicated synthetic artifact for host-side JSON Schema/ZIP verification, never a user-data dump.
+            prepared.archive.copyTo(File(InstrumentationRegistry.getInstrumentation().targetContext.filesDir, "synthetic-export.zip"), overwrite = true)
+            assertEquals(Outcome.Error(Failure.INVALID_INPUT), exporter.prepare(incident.id, "summary", setOf("../../private"), 4))
+            assertEquals(Outcome.Error(Failure.NOT_FOUND), exporter.prepare(incident.id, "summary", setOf(UUID.randomUUID().toString()), 4))
+            val count = exportRoot.listFiles()!!.size
+            assertEquals(Outcome.Error(Failure.CANCELLED), exporter.prepare(incident.id, "summary", emptySet(), 4) { true })
+            assertEquals(count, exportRoot.listFiles()!!.size)
+            vault.open = false
+            assertEquals(Outcome.Error(Failure.VAULT_LOCKED), exporter.prepare(incident.id, "summary", emptySet(), 4))
+        } finally { exportRoot.deleteRecursively(); image.close() }
     }
     @Test fun rejectsWrongMimeMalformedOversizeAndRefusedProvider() {
         assertEquals(Outcome.Error(Failure.INVALID_INPUT), ImageInput.validate(png(), "image/jpeg"))

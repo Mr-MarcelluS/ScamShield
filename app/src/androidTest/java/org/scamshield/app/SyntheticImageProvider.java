@@ -32,6 +32,20 @@ public final class SyntheticImageProvider extends ContentProvider {
         }).start();
         return pipe[0];
     }
+    @Override public android.os.Bundle call(String method, String arg, android.os.Bundle extras) {
+        android.os.Bundle result = new android.os.Bundle();
+        boolean allowed = false;
+        if (("read-export".equals(method) || "write-export".equals(method)) && arg != null) {
+            Uri uri = Uri.parse(arg);
+            if ("org.scamshield.app.exports".equals(uri.getAuthority())) {
+                try (ParcelFileDescriptor file = getContext().getContentResolver().openFileDescriptor(uri, "write-export".equals(method) ? "w" : "r")) {
+                    allowed = file != null;
+                } catch (Exception ignored) { allowed = false; }
+            }
+        }
+        result.putBoolean("allowed", allowed);
+        return result;
+    }
     @Override public Cursor query(Uri uri, String[] projection, String selection, String[] args, String order) { return null; }
     @Override public Uri insert(Uri uri, ContentValues values) { return null; }
     @Override public int update(Uri uri, ContentValues values, String selection, String[] args) { return 0; }
