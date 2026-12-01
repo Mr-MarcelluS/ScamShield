@@ -21,13 +21,14 @@ internal object IncidentServices {
     @Volatile private var evidenceStore: EvidenceStore? = null
     private fun root(app: Application) = java.io.File(app.noBackupFilesDir, "evidence-v1")
     private fun database(app: Application) = database ?: IncidentDatabase.open(app).also { database = it }
+    fun exporter(app: Application) = ReviewedExporter(get(app), evidence(app), VaultProvider.get(app), ExportAccess.root(app))
     fun evidence(app: Application): EvidenceStore = evidenceStore ?: synchronized(this) {
         evidenceStore ?: EvidenceStore(database(app), VaultProvider.get(app), get(app), root(app)).also { evidenceStore = it }
     }
     @Volatile private var repository: EncryptedIncidentRepository? = null
     fun get(app: Application): EncryptedIncidentRepository = repository ?: synchronized(this) {
         repository ?: EncryptedIncidentRepository(database(app), VaultProvider.get(app),
-            removeIncidentFiles = { EvidenceStore.removeIncident(root(app), it) }, removeAllFiles = { EvidenceStore.removeAll(root(app)) }).also { repository = it }
+            removeIncidentFiles = { EvidenceStore.removeIncident(root(app), it); ExportAccess.clear(app) }, removeAllFiles = { EvidenceStore.removeAll(root(app)); ExportAccess.clear(app) }).also { repository = it }
     }
 }
 

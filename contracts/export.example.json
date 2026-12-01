@@ -6,5 +6,13 @@
   "assessmentVersions": [
     "draft-1"
   ],
-  "evidence": []
+  "evidence": [],
+  "summary": {
+    "id": "00000000-0000-0000-0000-000000000099",
+    "filename": "summary.txt",
+    "sha256": "bc22d5cae5154f93816892438eda2539c6bf1f41346ea3e1173194ed63fe9143",
+    "mime": "text/plain",
+    "bytes": 17,
+    "kind": "derived"
+  }
 }

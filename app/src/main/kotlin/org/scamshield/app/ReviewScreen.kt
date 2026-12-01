@@ -17,8 +17,8 @@ import androidx.compose.ui.unit.dp
 import org.scamshield.core.*
 
 @Composable
-fun ReviewScreen(model: ReviewViewModel, response: ResponseViewModel, incidents: IncidentViewModel, images: ImageViewModel, authenticate: () -> Unit, pickImage: () -> Unit) {
-    LaunchedEffect(incidents.unlocked) { if (!incidents.unlocked) images.vaultLocked() }
+fun ReviewScreen(model: ReviewViewModel, response: ResponseViewModel, incidents: IncidentViewModel, images: ImageViewModel, exports: ExportViewModel, share: (android.content.Intent) -> Unit, authenticate: () -> Unit, pickImage: () -> Unit) {
+    LaunchedEffect(incidents.unlocked) { if (!incidents.unlocked) { images.vaultLocked(); exports.clear() } }
     MaterialTheme {
         Surface(Modifier.fillMaxSize()) {
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -36,9 +36,12 @@ fun ReviewScreen(model: ReviewViewModel, response: ResponseViewModel, incidents:
                     Page.EXPOSURE -> ExposureContent(response)
                     Page.GUIDANCE -> GuidanceContent(response)
                     Page.VAULT -> {
-                        VaultContent(incidents, authenticate) { incidents.lock(); images.clear(); model.discard(); response.reset() }
-                        incidents.selected?.let { selected -> ImageContent(images, selected.id, selected.title, pickImage, confirmText = { model.acceptDerived(it); response.page = Page.REVIEW }) { incidents.open(selected.id) } }
+                        VaultContent(incidents, authenticate) { incidents.lock(); images.clear(); exports.clear(); model.discard(); response.reset() }
+                        incidents.selected?.let { selected ->
+                            OutlinedButton(onClick = { exports.begin(selected); response.page = Page.EXPORT }) { Text("Review an export of this incident") }
+                            ImageContent(images, selected.id, selected.title, pickImage, confirmText = { model.acceptDerived(it); response.page = Page.REVIEW }) { incidents.open(selected.id) } }
                     }
+                    Page.EXPORT -> if (incidents.unlocked) ExportContent(exports, share) { response.page = Page.VAULT } else Text("Unlock the vault to prepare an export.")
                     Page.IMAGE -> ImageContent(images, null, null, pickImage, allowSavedPreview = incidents.unlocked, confirmText = { model.acceptDerived(it); response.page = Page.REVIEW }) {}
                 }
                 if (response.page in listOf(Page.REVIEW, Page.EXPOSURE, Page.GUIDANCE)) SaveIncidentButton(incidents, model, response)

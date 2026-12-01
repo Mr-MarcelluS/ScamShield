@@ -19,6 +19,7 @@ class MainActivity : ComponentActivity() {
     private lateinit var response: ResponseViewModel
     private lateinit var incidents: IncidentViewModel
     private lateinit var images: ImageViewModel
+    private lateinit var exports: ExportViewModel
     private val imagePicker = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) images.accept(uri)
     }
@@ -33,6 +34,7 @@ class MainActivity : ComponentActivity() {
         response.reset()
         incidents.clear()
         images.clear()
+        exports.clear()
     }
     private val screenOff = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -65,12 +67,13 @@ class MainActivity : ComponentActivity() {
         response = ViewModelProvider(this)[ResponseViewModel::class.java]
         incidents = ViewModelProvider(this)[IncidentViewModel::class.java]
         images = ViewModelProvider(this)[ImageViewModel::class.java]
+        exports = ViewModelProvider(this)[ExportViewModel::class.java]
         response.initialize(applicationContext)
         ContextCompat.registerReceiver(this, screenOff, IntentFilter(Intent.ACTION_SCREEN_OFF), ContextCompat.RECEIVER_NOT_EXPORTED)
         // Restored activities must not reload private content from an old share intent.
         if (savedInstanceState == null) acceptIntent(intent)
         else intent = sanitizedIntent(intent)
-        setContent { ReviewScreen(review, response, incidents, images,
+        setContent { ReviewScreen(review, response, incidents, images, exports, share = { startActivity(it) },
             authenticate = { incidents.authenticate { credentialLauncher.launch(it) } },
             pickImage = { imagePicker.launch(arrayOf("image/png", "image/jpeg")) }) }
     }
@@ -86,6 +89,7 @@ class MainActivity : ComponentActivity() {
         if (incoming.action == Intent.ACTION_SEND) {
             review.discard()
             images.clear()
+            exports.clear()
             response.reset()
             try {
                 if (incoming.type in listOf("image/png", "image/jpeg")) {
