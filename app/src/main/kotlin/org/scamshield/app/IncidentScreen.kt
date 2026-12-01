@@ -10,7 +10,7 @@ import androidx.compose.ui.semantics.semantics
 import org.scamshield.core.*
 
 @Composable
-fun VaultContent(model: IncidentViewModel, authenticate: () -> Unit) {
+fun VaultContent(model: IncidentViewModel, authenticate: () -> Unit, lock: () -> Unit = model::lock) {
     var confirmDeleteAll by remember { mutableStateOf(false) }
     Text("Local incidents", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
     Text("Cases stay on this installation. Uninstalling, losing the device or losing its encryption key can permanently remove access. No cloud recovery is available.")
@@ -19,7 +19,7 @@ fun VaultContent(model: IncidentViewModel, authenticate: () -> Unit) {
         Button(onClick = authenticate, enabled = !model.busy) { Text("Set up or unlock with device credential") }
         Text("A secure device screen lock is required. Unlocking does not save your current draft.")
     } else {
-        OutlinedButton(onClick = model::lock) { Text("Lock vault") }
+        OutlinedButton(onClick = lock) { Text("Lock vault") }
         val selected = model.selected
         if (selected == null) {
             if (model.cases.isEmpty()) Text("No saved incidents.")

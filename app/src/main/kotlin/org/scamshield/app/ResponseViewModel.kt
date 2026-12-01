@@ -13,7 +13,7 @@ import java.time.LocalDate
 import org.scamshield.core.*
 import org.scamshield.data.BundledGuidance
 
-enum class Page { REVIEW, EXPOSURE, GUIDANCE, VAULT }
+enum class Page { REVIEW, EXPOSURE, GUIDANCE, VAULT, IMAGE }
 class ResponseViewModel : ViewModel() {
     var page by mutableStateOf(Page.REVIEW)
     var answers by mutableStateOf(ExposureAnswers())

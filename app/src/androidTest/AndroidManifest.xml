@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Instrumentation APK only: serves a generated synthetic two-pixel fixture. -->
+        <provider android:name="org.scamshield.app.SyntheticImageProvider"
+            android:authorities="org.scamshield.app.test.images" android:exported="true" />
+    </application>
+</manifest>
