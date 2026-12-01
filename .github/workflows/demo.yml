@@ -1,0 +1,75 @@
+name: Demo APK verification
+on:
+  push:
+    branches: [demo-ready]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: demo-apk-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verified-demo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install build and validation tools
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
+          python3 -m pip install -r requirements-dev.txt
+      - name: Build, unit tests, lint and contract checks
+        run: |
+          ./gradlew :core:test :data:testDebugUnitTest :app:assembleDebug :app:lintDebug :app:assembleDebugAndroidTest :data:assembleDebugAndroidTest --no-daemon
+          python3 scripts/check_android_boundaries.py
+          python3 scripts/validate_foundation.py
+          python3 scripts/check_demo.py
+      - name: Enable disposable emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: ReactiveCircus/android-emulator-runner@4c44018e59b437e86cdfc41da381398f93ed8808
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          script: |
+            mkdir -p demo-output
+            adb logcat -c
+            ./gradlew :app:connectedDebugAndroidTest :data:connectedDebugAndroidTest -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true -Pandroid.testInstrumentationRunnerArguments.scamshieldDisposableEmulator=true --continue --no-daemon
+            adb shell run-as org.scamshield.data.test test -f files/synthetic-export.zip
+            adb exec-out run-as org.scamshield.data.test cat files/synthetic-export.zip > demo-output/synthetic-export.zip
+            python3 scripts/validate_export_artifact.py demo-output/synthetic-export.zip
+            adb shell am force-stop org.scamshield.app
+            adb logcat -c
+            adb shell am start -W -n org.scamshield.app/.MainActivity > demo-output/clean-launch.txt
+            sleep 5
+            adb shell pidof org.scamshield.app >> demo-output/clean-launch.txt
+            adb logcat -d -b crash > demo-output/crash-log.txt
+            test "$(wc -l < demo-output/crash-log.txt)" -le 1
+      - name: Package verified demo
+        run: |
+          python3 scripts/summarize_demo_tests.py > demo-output/device-tests.json
+          cp app/build/outputs/apk/debug/app-debug.apk demo-output/ScamShield-demo.apk
+          python3 scripts/verify_android_artifact.py demo-output/ScamShield-demo.apk > demo-output/apk-inspection.json
+          git rev-parse HEAD > demo-output/COMMIT.txt
+          cd demo-output && sha256sum ScamShield-demo.apk > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ScamShield-demo-API35
+          path: |
+            demo-output/
+            demo/
+            docs/privacy-notice.md
+            app/build/outputs/androidTest-results/connected/
+            data/build/outputs/androidTest-results/connected/
+          retention-days: 14
+          if-no-files-found: error
