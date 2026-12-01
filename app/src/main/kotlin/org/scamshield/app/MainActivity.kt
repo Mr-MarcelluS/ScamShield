@@ -1,31 +1,48 @@
 package org.scamshield.app
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModelProvider
+import org.scamshield.core.Failure
 
 class MainActivity : ComponentActivity() {
+    private lateinit var review: ReviewViewModel
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
-        setContent {
-            MaterialTheme {
-                Surface {
-                    Column(Modifier.padding(24.dp)) {
-                        Text("ScamShield", style = MaterialTheme.typography.headlineLarge)
-                        Text("Development build. Local review and evidence features are being implemented.")
-                        Text("Independent project; not affiliated with a government reporting service.")
-                    }
+        review = ViewModelProvider(this)[ReviewViewModel::class.java]
+        // Restored activities must not reload private content from an old share intent.
+        if (savedInstanceState == null) acceptIntent(intent)
+        else intent = sanitizedIntent(intent)
+        setContent { ReviewScreen(review) }
+    }
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        acceptIntent(intent)
+    }
+    private fun sanitizedIntent(source: Intent): Intent = Intent(source).apply {
+        replaceExtras(null as Bundle?)
+        clipData = null
+    }
+    private fun acceptIntent(incoming: Intent) {
+        if (incoming.action == Intent.ACTION_SEND) {
+            review.discard()
+            try {
+                if (incoming.type != "text/plain") review.reject(Failure.INVALID_INPUT)
+                else {
+                    val text = incoming.getCharSequenceExtra(Intent.EXTRA_TEXT)
+                    if (text == null) review.reject(Failure.EMPTY_INPUT)
+                    else if (text.length > 40_000) review.reject(Failure.TOO_LARGE)
+                    else review.acceptText(text.toString())
                 }
-            }
-        }
+            } catch (_: RuntimeException) { review.reject(Failure.INVALID_INPUT) }
+        } else if (incoming.action != Intent.ACTION_MAIN) review.reject(Failure.INVALID_INPUT)
+        // Retain no original private extras in the activity's current intent.
+        intent = sanitizedIntent(intent)
+        incoming.replaceExtras(null as Bundle?)
+        incoming.clipData = null
     }
 }
