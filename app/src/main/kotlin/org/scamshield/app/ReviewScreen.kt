@@ -37,9 +37,9 @@ fun ReviewScreen(model: ReviewViewModel, response: ResponseViewModel, incidents:
                     Page.GUIDANCE -> GuidanceContent(response)
                     Page.VAULT -> {
                         VaultContent(incidents, authenticate) { incidents.lock(); images.clear(); model.discard(); response.reset() }
-                        incidents.selected?.let { selected -> ImageContent(images, selected.id, selected.title, pickImage) { incidents.open(selected.id) } }
+                        incidents.selected?.let { selected -> ImageContent(images, selected.id, selected.title, pickImage, confirmText = { model.acceptDerived(it); response.page = Page.REVIEW }) { incidents.open(selected.id) } }
                     }
-                    Page.IMAGE -> ImageContent(images, null, null, pickImage, allowSavedPreview = incidents.unlocked) {}
+                    Page.IMAGE -> ImageContent(images, null, null, pickImage, allowSavedPreview = incidents.unlocked, confirmText = { model.acceptDerived(it); response.page = Page.REVIEW }) {}
                 }
                 if (response.page in listOf(Page.REVIEW, Page.EXPOSURE, Page.GUIDANCE)) SaveIncidentButton(incidents, model, response)
             }
@@ -50,6 +50,7 @@ fun ReviewScreen(model: ReviewViewModel, response: ResponseViewModel, incidents:
 @Composable
 fun ReviewContent(model: ReviewViewModel, discard: () -> Unit = model::discard) {
     val state = model.state
+    if (state.source == ContentSource.OCR) Text("User-confirmed OCR derivative. Analysis uses this corrected transcription; it does not alter the original screenshot.")
     OutlinedTextField(value = state.text, onValueChange = model::acceptText, label = { Text("Message to review") },
         modifier = Modifier.fillMaxWidth(), minLines = 4, maxLines = 9,
         supportingText = { Text("Up to 20,000 characters. Do not enter passwords or OTPs. Shared text is previewed before analysis.") })

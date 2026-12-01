@@ -100,7 +100,7 @@ class MainActivity : ComponentActivity() {
                     val text = incoming.getCharSequenceExtra(Intent.EXTRA_TEXT)
                     if (text == null) review.reject(Failure.EMPTY_INPUT)
                     else if (text.length > 40_000) review.reject(Failure.TOO_LARGE)
-                    else review.acceptText(text.toString())
+                    else review.acceptShared(text.toString())
                 }
             } catch (_: RuntimeException) { review.reject(Failure.INVALID_INPUT) }
         } else if (incoming.action != Intent.ACTION_MAIN) review.reject(Failure.INVALID_INPUT)

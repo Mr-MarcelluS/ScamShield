@@ -46,6 +46,13 @@ class ContractsTest {
         assertEquals(Answer.UNKNOWN, ExposureAnswers().paid)
         assertTrue(ExposureAnswers().hasUnknown())
     }
+    @Test fun incidentSourceRoundTripsAndOlderPayloadDefaultsRemainReadable() {
+        val snapshot = IncidentSnapshot("00000000-0000-0000-0000-000000000001", "derived", 1, 1, contentSource = ContentSource.OCR)
+        val raw = ContractJson.format.encodeToString(IncidentSnapshot.serializer(), snapshot)
+        assertEquals(ContentSource.OCR, ContractJson.format.decodeFromString(IncidentSnapshot.serializer(), raw).contentSource)
+        val older = raw.replace(",\"contentSource\":\"OCR\"", "")
+        assertEquals(ContentSource.PASTE, ContractJson.format.decodeFromString(IncidentSnapshot.serializer(), older).contentSource)
+    }
     @Test fun incidentRejectsBadIdentityTimeAndAssessment() {
         assertFailsWith<IllegalArgumentException> { IncidentSnapshot("../other", "title", 0, 0) }
         assertFailsWith<IllegalArgumentException> { IncidentSnapshot("00000000-0000-0000-0000-000000000001", "title", 2, 1) }

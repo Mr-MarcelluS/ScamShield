@@ -114,13 +114,13 @@ class IncidentViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
     fun backToList() { selected = null }
-    fun save(title: String, text: String, assessment: AnalysisResult?, exposure: ExposureAnswers, done: () -> Unit) = work {
+    fun save(title: String, text: String, assessment: AnalysisResult?, exposure: ExposureAnswers, source: ContentSource, done: () -> Unit) = work {
         val old = pendingCreate?.snapshot
-        val snapshot = if (old != null && old.title == title && old.text == text && old.assessment == assessment && old.exposure == exposure) old
+        val snapshot = if (old != null && old.title == title && old.text == text && old.assessment == assessment && old.exposure == exposure && old.contentSource == source) old
         else {
             val now = System.currentTimeMillis()
             try {
-                IncidentSnapshot(UUID.randomUUID().toString(), title, now, now, text = text, assessment = assessment, exposure = exposure,
+                IncidentSnapshot(UUID.randomUUID().toString(), title, now, now, text = text, assessment = assessment, exposure = exposure, contentSource = source,
                     events = listOf(TimelineEvent(UUID.randomUUID().toString(), EventType.CREATED, now)))
             } catch (_: IllegalArgumentException) { error = Failure.INVALID_INPUT; return@work }
         }

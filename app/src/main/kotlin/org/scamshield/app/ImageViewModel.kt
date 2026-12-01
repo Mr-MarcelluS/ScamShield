@@ -23,16 +23,30 @@ class ImageViewModel(app: Application) : AndroidViewModel(app) {
     var description by mutableStateOf(""); private set
     var busy by mutableStateOf(false); private set
     var error by mutableStateOf<Failure?>(null); private set
+    var ocrText by mutableStateOf(""); private set
+    var ocrAttempted by mutableStateOf(false); private set
     var entries by mutableStateOf<List<EvidenceDescriptor>>(emptyList()); private set
     fun clear() {
         operation?.cancel(); generation++
         candidate?.close(); candidate = null; evidenceId = null
-        preview = null; draft = false; description = ""; busy = false; error = null; entries = emptyList()
+        preview = null; draft = false; description = ""; busy = false; error = null; ocrText = ""; ocrAttempted = false; entries = emptyList()
     }
     fun discardPreview() {
         operation?.cancel(); generation++
         candidate?.close(); candidate = null; evidenceId = null
-        preview = null; draft = false; description = ""; busy = false; error = null
+        preview = null; draft = false; description = ""; busy = false; error = null; ocrText = ""; ocrAttempted = false
+    }
+    fun correctOcr(text: String) {
+        if (text.codePointCount(0, text.length) > 20_000) { error = Failure.TOO_LARGE; return }
+        ocrText = text; error = null
+    }
+    fun recognize() = work {
+        val bitmap = preview ?: return@work
+        ocrAttempted = true
+        when (val result = BundledOcr.recognize(bitmap)) {
+            is Outcome.Error -> error = result.failure
+            is Outcome.Success -> ocrText = result.value
+        }
     }
     fun vaultLocked() { if (!draft) discardPreview(); entries = emptyList() }
     fun reject() { discardPreview(); error = Failure.INVALID_INPUT }

@@ -1,0 +1,11 @@
+# Bundled OCR dependency audit
+
+The Android adapter pins `com.google.mlkit:text-recognition:16.0.1` (bundled Latin model), rather than the Play Services downloadable recognizer. Kotlin coroutines core is pinned at 1.8.0. Gradle records artifact SHA-256 verification metadata. The APK contains `libmlkit_google_ocr_pipeline.so` and bundled model assets; no runtime model download is requested.
+
+The SDK transitively includes Data Transport 2.2.6 and CCT backend 2.3.3. Their default manifests request INTERNET/ACCESS_NETWORK_STATE and register `TransportBackendDiscovery`. Both permissions and the backend registration are explicitly removed in app/data manifests. The boundary checker and installed-app instrumentation test reject their return. No Firebase analytics or crash reporting is configured.
+
+Inspected the pinned `DefaultScheduler` bytecode: it resolves the backend before calling `EventStore.persist` or scheduling upload work; a missing backend returns an error callback with a generic backend-name warning. Removing the registration therefore prevents that event-persistence/upload path. Transport classes still exist transitively; this is not a claim that the SDK contains no telemetry code. Future SDK updates require this audit again. Physical IPC/network/log and battery behavior remain release-review checks, including any SDK behavior outside that inspected path.
+
+OCR runs only after a user tap on a bounded preview. It returns derived Latin-script text, not an authenticity decision. The user must check/correct and explicitly confirm before local review; analysis remains a separate action. Empty or failed recognition permits manual transcription. Unsupported scripts, blur and downsampling can omit content. Recognition does not modify stored originals. Preview copies are at most one megapixel in the current UI; the adapter rejects inputs above four megapixels.
+
+Model/SDK redistribution and notices remain a release gate under #67. Review the official [ML Kit terms](https://developers.google.com/ml-kit/terms) and artifact-specific licenses before distribution; do not label every transitive/model asset as Apache-2.0 by assumption. No public-release license clearance is claimed here.
