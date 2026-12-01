@@ -21,7 +21,7 @@ public final class SyntheticImageProvider extends ContentProvider {
         catch (IOException error) { throw new FileNotFoundException(); }
         new Thread(new Runnable() {
             @Override public void run() {
-                Bitmap bitmap = Bitmap.createBitmap(2, 2, Bitmap.Config.ARGB_8888);
+                Bitmap bitmap = Bitmap.createBitmap(200, 200, Bitmap.Config.ARGB_8888);
                 try (ParcelFileDescriptor.AutoCloseOutputStream out = new ParcelFileDescriptor.AutoCloseOutputStream(pipe[1])) {
                     bitmap.eraseColor(Color.CYAN);
                     bitmap.compress(Bitmap.CompressFormat.PNG, 100, out);
