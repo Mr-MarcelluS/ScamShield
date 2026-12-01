@@ -88,12 +88,12 @@ class DeviceVault(context: Context, private val elapsed: () -> Long = SystemCloc
         try { Outcome.Success(AesEnvelope.seal(master, raw, AesEnvelope.aad(id, AesEnvelope.Purpose.INCIDENT_KEY))) }
         finally { raw.fill(0) }
     }
-    @Synchronized override fun encrypt(id: String, wrappedKey: ByteArray, plaintext: ByteArray, evidenceId: String?): Outcome<ByteArray> =
+    @Synchronized override fun encrypt(id: String, wrappedKey: ByteArray, plaintext: ByteArray, evidenceId: String?, evidencePurpose: EvidencePurpose): Outcome<ByteArray> =
         withKey(id, wrappedKey) { key -> AesEnvelope.seal(key, plaintext, AesEnvelope.aad(id,
-            if (evidenceId == null) AesEnvelope.Purpose.INCIDENT_PAYLOAD else AesEnvelope.Purpose.EVIDENCE, evidenceId ?: id)) }
-    @Synchronized override fun decrypt(id: String, wrappedKey: ByteArray, ciphertext: ByteArray, evidenceId: String?): Outcome<ByteArray> =
+            if (evidenceId == null) AesEnvelope.Purpose.INCIDENT_PAYLOAD else if (evidencePurpose == EvidencePurpose.METADATA) AesEnvelope.Purpose.EVIDENCE_METADATA else AesEnvelope.Purpose.EVIDENCE, evidenceId ?: id)) }
+    @Synchronized override fun decrypt(id: String, wrappedKey: ByteArray, ciphertext: ByteArray, evidenceId: String?, evidencePurpose: EvidencePurpose): Outcome<ByteArray> =
         withKey(id, wrappedKey) { key -> AesEnvelope.open(key, ciphertext, AesEnvelope.aad(id,
-            if (evidenceId == null) AesEnvelope.Purpose.INCIDENT_PAYLOAD else AesEnvelope.Purpose.EVIDENCE, evidenceId ?: id)) }
+            if (evidenceId == null) AesEnvelope.Purpose.INCIDENT_PAYLOAD else if (evidencePurpose == EvidencePurpose.METADATA) AesEnvelope.Purpose.EVIDENCE_METADATA else AesEnvelope.Purpose.EVIDENCE, evidenceId ?: id)) }
     private fun withKey(id: String, wrapped: ByteArray, operation: (SecretKey) -> ByteArray): Outcome<ByteArray> = access {
         if (!isIncidentId(id)) return@access Outcome.Error(Failure.INVALID_INPUT)
         val master = master() ?: return@access Outcome.Error(Failure.KEY_UNAVAILABLE)

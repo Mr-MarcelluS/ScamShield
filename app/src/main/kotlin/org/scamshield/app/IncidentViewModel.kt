@@ -16,10 +16,18 @@ import java.util.UUID
 import org.scamshield.core.*
 import org.scamshield.data.*
 
-private object IncidentServices {
+internal object IncidentServices {
+    @Volatile private var database: IncidentDatabase? = null
+    @Volatile private var evidenceStore: EvidenceStore? = null
+    private fun root(app: Application) = java.io.File(app.noBackupFilesDir, "evidence-v1")
+    private fun database(app: Application) = database ?: IncidentDatabase.open(app).also { database = it }
+    fun evidence(app: Application): EvidenceStore = evidenceStore ?: synchronized(this) {
+        evidenceStore ?: EvidenceStore(database(app), VaultProvider.get(app), get(app), root(app)).also { evidenceStore = it }
+    }
     @Volatile private var repository: EncryptedIncidentRepository? = null
     fun get(app: Application): EncryptedIncidentRepository = repository ?: synchronized(this) {
-        repository ?: EncryptedIncidentRepository(IncidentDatabase.open(app), VaultProvider.get(app)).also { repository = it }
+        repository ?: EncryptedIncidentRepository(database(app), VaultProvider.get(app),
+            removeIncidentFiles = { EvidenceStore.removeIncident(root(app), it) }, removeAllFiles = { EvidenceStore.removeAll(root(app)) }).also { repository = it }
     }
 }
 

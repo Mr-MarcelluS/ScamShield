@@ -50,7 +50,7 @@ class EncryptedIncidentRepository(
             stored
         } finally { bytes.fill(0) }
     }
-    override fun create(command: CreateIncidentCommand): Outcome<IncidentSnapshot> = access {
+    @Synchronized override fun create(command: CreateIncidentCommand): Outcome<IncidentSnapshot> = access {
         database.runInTransaction(Callable {
             val snapshot = command.snapshot
             val fingerprint = digest(snapshot)
@@ -68,11 +68,11 @@ class EncryptedIncidentRepository(
             }
         })
     }
-    override fun get(id: String): Outcome<IncidentSnapshot> = access {
+    @Synchronized override fun get(id: String): Outcome<IncidentSnapshot> = access {
         requireId(id)
         decode(dao.find(id) ?: throw Rejected(Failure.NOT_FOUND)).snapshot
     }
-    override fun list(cursor: String?, limit: Int): Outcome<IncidentPage> = access {
+    @Synchronized override fun list(cursor: String?, limit: Int): Outcome<IncidentPage> = access {
         if (limit !in 1..100) throw Rejected(Failure.INVALID_INPUT)
         var time = -1L
         var after = ""
@@ -89,7 +89,7 @@ class EncryptedIncidentRepository(
         val next = if (rows.size > limit) selected.last().let { "${it.createdAt}:${it.id}" } else null
         IncidentPage(selected.map { decode(it).snapshot }, next)
     }
-    override fun update(snapshot: IncidentSnapshot): Outcome<IncidentSnapshot> = access {
+    @Synchronized override fun update(snapshot: IncidentSnapshot): Outcome<IncidentSnapshot> = access {
         database.runInTransaction(Callable {
             val row = dao.find(snapshot.id) ?: throw Rejected(Failure.NOT_FOUND)
             val previous = decode(row)
@@ -108,18 +108,18 @@ class EncryptedIncidentRepository(
             next
         })
     }
-    override fun delete(id: String): Outcome<Unit> = access {
+    @Synchronized override fun delete(id: String): Outcome<Unit> = access {
         requireId(id)
         // Commit key revocation first. Cleanup failure leaves an invisible, retryable tombstone.
         database.runInTransaction { dao.revoke(id) }
         removeIncidentFiles(id)
         dao.finishDeletion(id)
     }
-    fun reconcileDeletions(): Outcome<Unit> = guarded {
+    @Synchronized fun reconcileDeletions(): Outcome<Unit> = guarded {
         dao.pendingDeletion().forEach { id -> requireId(id); removeIncidentFiles(id); dao.finishDeletion(id) }
     }
     /** Caller must obtain explicit destructive confirmation; key loss is not a reason to reset automatically. */
-    fun deleteAllConfirmed(): Outcome<Unit> = guarded {
+    @Synchronized fun deleteAllConfirmed(): Outcome<Unit> = guarded {
         vault.destroyKey().value()
         removeAllFiles()
         database.runInTransaction { dao.deleteAll() }

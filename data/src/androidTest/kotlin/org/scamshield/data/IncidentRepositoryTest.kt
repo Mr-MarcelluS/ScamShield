@@ -104,8 +104,8 @@ class IncidentRepositoryTest {
             val aad = AesEnvelope.aad(id, AesEnvelope.Purpose.INCIDENT_PAYLOAD)
             Outcome.Success(if (decrypt) AesEnvelope.open(key, bytes, aad) else AesEnvelope.seal(key, bytes, aad))
         } catch (_: Exception) { Outcome.Error(Failure.CORRUPT_DATA) }
-        override fun encrypt(id: String, wrappedKey: ByteArray, plaintext: ByteArray, evidenceId: String?) = crypt(id, wrappedKey, plaintext, false)
-        override fun decrypt(id: String, wrappedKey: ByteArray, ciphertext: ByteArray, evidenceId: String?) = crypt(id, wrappedKey, ciphertext, true)
+        override fun encrypt(id: String, wrappedKey: ByteArray, plaintext: ByteArray, evidenceId: String?, evidencePurpose: EvidencePurpose) = crypt(id, wrappedKey, plaintext, false)
+        override fun decrypt(id: String, wrappedKey: ByteArray, ciphertext: ByteArray, evidenceId: String?, evidencePurpose: EvidencePurpose) = crypt(id, wrappedKey, ciphertext, true)
         override fun destroyKey(): Outcome<Unit> { destroyed = true; open = false; return Outcome.Success(Unit) }
         override fun finishResetAfterDataDeletion(): Outcome<Unit> { reset = true; return Outcome.Success(Unit) }
     }
