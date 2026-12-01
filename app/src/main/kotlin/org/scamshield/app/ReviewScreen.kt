@@ -16,14 +16,15 @@ import androidx.compose.ui.unit.dp
 import org.scamshield.core.*
 
 @Composable
-fun ReviewScreen(model: ReviewViewModel, response: ResponseViewModel) {
+fun ReviewScreen(model: ReviewViewModel, response: ResponseViewModel, incidents: IncidentViewModel, authenticate: () -> Unit) {
     MaterialTheme {
         Surface(Modifier.fillMaxSize()) {
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text("ScamShield", style = MaterialTheme.typography.headlineLarge, modifier = Modifier.semantics { heading() })
-                Text("Review locally. Nothing is sent or saved. Independent project; no government affiliation.")
+                Text("Review locally. Nothing is sent; saving requires your confirmation. Independent project; no government affiliation.")
                 OutlinedButton(onClick = { response.page = Page.REVIEW }, modifier = Modifier.fillMaxWidth()) { Text("Review a message") }
                 Button(onClick = { response.page = Page.EXPOSURE }, modifier = Modifier.fillMaxWidth()) { Text("I need help now") }
+                OutlinedButton(onClick = { response.page = Page.VAULT }, modifier = Modifier.fillMaxWidth()) { Text("Local incidents") }
                 when (response.page) {
                     Page.REVIEW -> {
                         ReviewContent(model) { model.discard(); response.reset() }
@@ -31,7 +32,9 @@ fun ReviewScreen(model: ReviewViewModel, response: ResponseViewModel) {
                     }
                     Page.EXPOSURE -> ExposureContent(response)
                     Page.GUIDANCE -> GuidanceContent(response)
+                    Page.VAULT -> VaultContent(incidents, authenticate)
                 }
+                if (response.page != Page.VAULT) SaveIncidentButton(incidents, model, response)
             }
         }
     }

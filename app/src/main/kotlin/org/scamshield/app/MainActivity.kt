@@ -17,12 +17,17 @@ import org.scamshield.core.Failure
 class MainActivity : ComponentActivity() {
     private lateinit var review: ReviewViewModel
     private lateinit var response: ResponseViewModel
+    private lateinit var incidents: IncidentViewModel
+    private val credentialLauncher = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == RESULT_OK) incidents.authenticated() else incidents.cancelAuthentication()
+    }
     private var backgroundAt: Long? = null
     private val privacyHandler = Handler(Looper.getMainLooper())
     private val clearPrivateState = Runnable {
         VaultProvider.get(this).lock()
         review.discard()
         response.reset()
+        incidents.clear()
     }
     private val screenOff = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -52,12 +57,13 @@ class MainActivity : ComponentActivity() {
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         review = ViewModelProvider(this)[ReviewViewModel::class.java]
         response = ViewModelProvider(this)[ResponseViewModel::class.java]
+        incidents = ViewModelProvider(this)[IncidentViewModel::class.java]
         response.initialize(applicationContext)
         ContextCompat.registerReceiver(this, screenOff, IntentFilter(Intent.ACTION_SCREEN_OFF), ContextCompat.RECEIVER_NOT_EXPORTED)
         // Restored activities must not reload private content from an old share intent.
         if (savedInstanceState == null) acceptIntent(intent)
         else intent = sanitizedIntent(intent)
-        setContent { ReviewScreen(review, response) }
+        setContent { ReviewScreen(review, response, incidents) { incidents.authenticate { credentialLauncher.launch(it) } } }
     }
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
