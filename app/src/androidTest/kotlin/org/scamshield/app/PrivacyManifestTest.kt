@@ -9,6 +9,29 @@ import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class PrivacyManifestTest {
+    @Test fun packagedBackupRulesExcludeCredentialAndDeviceProtectedStorage() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        assertTrue(context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_ALLOW_BACKUP == 0)
+        val expected = setOf("root", "file", "database", "sharedpref", "external", "device_root", "device_file", "device_database", "device_sharedpref")
+        for (resource in listOf(R.xml.backup_rules, R.xml.data_extraction_rules)) {
+            val groups = mutableMapOf<String, MutableSet<String>>()
+            var group = ""
+            context.resources.getXml(resource).use { parser ->
+                while (parser.eventType != org.xmlpull.v1.XmlPullParser.END_DOCUMENT) {
+                    if (parser.eventType == org.xmlpull.v1.XmlPullParser.START_TAG) {
+                        if (parser.name in setOf("full-backup-content", "cloud-backup", "device-transfer")) group = parser.name
+                        if (parser.name == "exclude") {
+                            assertTrue(parser.getAttributeValue(null, "path") == ".")
+                            groups.getOrPut(group) { mutableSetOf() }.add(parser.getAttributeValue(null, "domain"))
+                        }
+                    }
+                    parser.next()
+                }
+            }
+            assertTrue(groups.isNotEmpty() && groups.values.all { it == expected })
+            if (resource == R.xml.data_extraction_rules) assertTrue(groups.keys == setOf("cloud-backup", "device-transfer"))
+        }
+    }
     @Test fun installedApplicationCannotReadInboxOrConnectToNetwork() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         @Suppress("DEPRECATION")

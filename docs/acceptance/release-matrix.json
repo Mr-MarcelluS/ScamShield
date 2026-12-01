@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "releaseReady": false,
+  "evidencePolicy": "Automated evidence is scoped to its actual build/device; missing physical, human or signing evidence is never inferred.",
+  "gates": [
+    {"id":"F01","status":"automated_partial","evidence":"IntakeTest on API 35; oversize/share/discard tests passed","remaining":"physical process-death and accessibility review"},
+    {"id":"F02","status":"blocked","evidence":"evaluation/results.json; held-out precision 2/6 and recall 9/30","remaining":"fresh independently annotated holdout for any revised detector; targets unmet"},
+    {"id":"F03","status":"automated_partial","evidence":"81 core guidance combinations and ExposureTest passed","remaining":"physical TalkBack and source review"},
+    {"id":"F04","status":"in_progress","evidence":"Room repository and migration tests passed; real credential journey added","remaining":"credential CI execution and actual process-restart walkthrough"},
+    {"id":"F05","status":"automated_partial","evidence":"EvidenceStoreTest and image/OCR UI tests passed on API 35","remaining":"physical picker/provider cancellation, blur/rotation/mixed-script evaluation"},
+    {"id":"F06","status":"automated_partial","evidence":"original-byte digest, identity and staging tests passed","remaining":"physical disk interruption and provenance review"},
+    {"id":"F07","status":"in_progress","evidence":"subset/hash and separate-process URI tests passed","remaining":"generated ZIP host schema step and physical recipient lifecycle"},
+    {"id":"F08","status":"automated_partial","evidence":"tombstone/retry/deletion-order tests and deletion confirmation tests","remaining":"physical crash/storage-full and deletion audit"},
+    {"id":"F09","status":"blocked","evidence":"allowlisted destinations and stale/draft routing tests passed","remaining":"independent current official-source/live-form review (#2)"},
+    {"id":"F10","status":"automated_partial","evidence":"archive/reopen/reference preservation and append-only timeline tests passed","remaining":"physical accessibility and independent review"},
+    {"id":"F11","status":"in_progress","evidence":"locked-start tests and real credential test added","remaining":"credential CI execution, physical lock/biometric invalidation and independent security audit"},
+    {"id":"F12","status":"automated_partial","evidence":"explicit retention/recovery/export warnings; no network permission or registered telemetry backend","remaining":"physical IPC/log/network audit and privacy review"},
+    {"id":"N01","status":"automated_partial","evidence":"merged/installed APK permission and telemetry-backend checks passed","remaining":"physical app/SDK IPC and network capture"},
+    {"id":"N02","status":"blocked","evidence":"no physical latency result claimed","remaining":"named reference device, at least 30 cold/warm runs per size class and p95"},
+    {"id":"N03","status":"automated_partial","evidence":"81 combinations, unknown answers, corruption/ownership tests passed","remaining":"physical failure-mode review"},
+    {"id":"N04","status":"in_progress","evidence":"200% font navigation test added","remaining":"CI execution, full TalkBack/focus/contrast/touch-target review"},
+    {"id":"N05","status":"blocked","evidence":"120 provisional cases, frozen hashes and full metrics published","remaining":"two independent annotators; detector targets fail"},
+    {"id":"N06","status":"blocked","evidence":"zero study participants; no outcomes fabricated","remaining":"5–8 consenting participants and recorded task outcomes (#3)"},
+    {"id":"N07","status":"blocked","evidence":"static debug signature, ZIP/native 16KiB alignment and migration checks","remaining":"physical backup/D2D/key-loss, production signing/upgrade, independent security review and all unresolved release gates"}
+  ]
+}
