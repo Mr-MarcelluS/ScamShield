@@ -46,4 +46,4 @@ jobs:
           disable-animations: true
           script: |
             adb logcat -c
-            ./gradlew :app:connectedDebugAndroidTest :data:connectedDebugAndroidTest --no-daemon || { adb logcat -d -s AndroidRuntime:E; exit 1; }
+            ./gradlew :app:connectedDebugAndroidTest :data:connectedDebugAndroidTest --continue --no-daemon || { adb logcat -d -s AndroidRuntime:E; exit 1; }
