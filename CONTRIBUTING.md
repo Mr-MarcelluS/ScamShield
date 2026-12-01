@@ -4,7 +4,7 @@ Use one branch per verifiable issue and a pull request to main. Main already req
 
 Read [product requirements](docs/product.md), [contracts](docs/architecture/contracts.md), [ADRs](docs/architecture/design.md) and your [issue](docs/planning/backlog.md) before coding. Decision status is proposed until reviewed and merged. Implementation starts after #1; no broad feature work belongs in the foundation PR.
 
-Run `python -m pip install -r requirements-dev.txt` then `python scripts/validate_foundation.py`. Android build/test commands will be added by #9/#15 after they work from a fresh checkout. Never commit local.properties, signing keys, tokens, victim messages or screenshots. Use reserved example domains and synthetic fixtures. Do not call real helplines or submit test complaints.
+Run `python -m pip install -r requirements-dev.txt` then `python scripts/validate_foundation.py`. Android build/test commands are documented in [Android development](docs/android-development.md); implementation and acceptance limits are recorded in [implementation status](docs/implementation-status.md). Never commit local.properties, signing keys, tokens, victim messages or screenshots. Use reserved example domains and synthetic fixtures. Do not call real helplines or submit test complaints.
 
 Change a cross-team contract by documenting the reason in an ADR, updating schema/examples, naming affected consumers and requesting a reviewer from their workstream. Preserve schema migrations and old assessment versions. Source docs and merged contracts override a development chat's assumptions.
 

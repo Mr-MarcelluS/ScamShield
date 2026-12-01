@@ -123,3 +123,7 @@ Local validation: 37 core tests, four crypto tests, debug APK/lint and instrumen
 ## #66 — synthetic demonstration (partial)
 
 `demo/README.md` provides a six-minute clean-device script covering review, exposure, encrypted save/reopen, original screenshot/OCR, exact export preview and deletion. Committed fictional text/PNG fixtures use a reserved example domain and carry SHA-256 checks; `python3 scripts/check_demo.py` passes. No actual call, report submission, URL visit or export delivery is claimed. Physical timed dry run, independent reproduction and #65 acceptance remain outstanding.
+
+## #67 — release handoff (partial)
+
+README now describes actual branch functionality and failed detection targets. `docs/privacy-notice.md` documents local metadata/encryption, explicit plaintext export, retention/deletion, key loss, source/recipient copies and third-party boundaries. `docs/release-handoff.md` records clean setup, signing/checksum/upgrade procedures and maintenance gates; obsolete contributor setup text was corrected. `python3 scripts/validate_foundation.py` passes including local documentation links. Independent walkthrough/documentation review, naming resolution, license/distribution review and owner-controlled release signing remain uncompleted; no public release is claimed.

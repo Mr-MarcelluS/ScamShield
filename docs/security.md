@@ -1,6 +1,6 @@
 # Security, privacy architecture and threat model
 
-Owner: haneeshraj14-design; storage implementation owner: Mr-MarcelluS; UI consent owner: siriramya28. Review against the [OWASP MASVS](https://mas.owasp.org/MASVS/) during #55/#65; this document is a threat model, not a security certification.
+Current implementation owner: Mr-MarcelluS; independent security review remains required. Review against the [OWASP MASVS](https://mas.owasp.org/MASVS/) during #55/#65; this document is a threat model, not a security certification.
 
 ## Assets and trust boundaries
 
@@ -20,7 +20,7 @@ Adversaries include malicious message senders, hostile Android apps/content prov
 | Payload tampering or cross-incident substitution | AES-GCM with identity/purpose AAD; immutable original digest; fail closed | Swap ciphertext/header, change tag, truncate file, invalidate key; hash is not proof of authenticity |
 | Key loss / device loss | Clear warning before save; KEY_UNAVAILABLE state; deliberate delete/reset only | Device lock/biometric enrollment changes and reinstall tests; no recovery claim and no silent regeneration over existing data |
 | Backup or D2D leak | Explicit cloud and device-transfer exclusions for DB/files/cache/key wrappers on old/new Android formats; no plaintext saved-instance state | Inspect backup/transfer behavior on supported OS versions; manifest flag alone is insufficient |
-| Logs, notifications, analytics leak | No analytics/ad SDK, no raw exception/input logs, generic notifications only, no clipboard polling | Search build/logcat/exported diagnostics for synthetic canaries; no user content in CI artifacts |
+| Logs, notifications, analytics leak | No added analytics/ad service; bundled OCR has transitive telemetry code with its transport backend removed; no raw input logs or clipboard polling | Search build/logcat/exported diagnostics for synthetic canaries; no user content in CI artifacts |
 | Unsafe export | Unlock + selection + preview + warning; generated filenames, private cache, FileProvider narrow temporary read grants; purge after 15 minutes and startup | Recipient reads selected files only; expired grants revoked and temp files removed. Recipient copies cannot be recalled |
 | Persistence inconsistency | Staging journal, READY visibility, restart reconciliation, idempotent deletion | Crash injection between each save/delete step; storage-full behavior; no orphan plaintext |
 | SQL injection | Room bound parameters; no concatenated SQL from content | Hostile strings in fields/query tests; no raw SQL search UI |
@@ -29,7 +29,7 @@ Adversaries include malicious message senders, hostile Android apps/content prov
 
 ## Authentication and key policy
 
-Urgent guidance and unsaved text review require no login. First durable save explains local retention and asks for device credential/biometric vault setup. Require a secure device lock for persistent evidence; if absent, allow unsaved guidance and explain setup. After backgrounding for one minute or on device lock, close vault access and clear decrypted caches. Authentication timeout/key invalidation behavior is a device-tested requirement, not assumed from a UI lock icon. Do not write plaintext keys to preferences, logs or backups. No custom PIN database or password recovery service.
+Urgent guidance and unsaved text review require no login. First durable save explains local retention and asks for device-credential vault setup. Require a secure device lock for persistent evidence; if absent, allow unsaved guidance and explain setup. After backgrounding for one minute or on device lock, close vault access and clear decrypted caches. Authentication timeout/key invalidation behavior is a device-tested requirement, not assumed from a UI lock icon. Do not write plaintext keys to preferences, logs or backups. No custom PIN database or password recovery service.
 
 Temporary export is intentionally readable to the selected recipient; this is the only deliberate evidence disclosure in MVP. Preview distinguishes redacted derivatives from selected originals and warns if originals still contain secrets. Do not silently redact or alter preserved originals. Default export includes summary/manifest; original files require selection. Guidance browser URLs never include messages, account identifiers or analytics parameters.
 
