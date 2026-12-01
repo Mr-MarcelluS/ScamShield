@@ -17,7 +17,7 @@ class IncidentMigrationTest {
             execSQL("INSERT INTO incidents (id,createdAt,updatedAt,status,payload,wrappedKey,deleting) VALUES ('00000000-0000-0000-0000-000000000001',1,2,'OPEN',X'010203',X'040506',0)")
             close()
         }
-        helper.runMigrationsAndValidate(name, 2, true, IncidentDatabase.MIGRATION_1_2).use { db ->
+        helper.runMigrationsAndValidate(name, 3, true, IncidentDatabase.MIGRATION_1_2, IncidentDatabase.MIGRATION_2_3).use { db ->
             db.query("SELECT payload, wrappedKey, payloadVersion, updatedAt FROM incidents").use { row ->
                 assertTrue(row.moveToFirst())
                 assertArrayEquals(byteArrayOf(1,2,3), row.getBlob(0))

@@ -12,7 +12,7 @@ internal object AesEnvelope {
     private const val VERSION: Byte = 1
     private const val NONCE_SIZE = 12
     private const val TAG_BYTES = 16
-    enum class Purpose { INCIDENT_KEY, INCIDENT_PAYLOAD, EVIDENCE, AUTH_PROBE }
+    enum class Purpose { INCIDENT_KEY, INCIDENT_PAYLOAD, EVIDENCE, EVIDENCE_METADATA, AUTH_PROBE }
     fun aad(incidentId: String, purpose: Purpose, objectId: String = incidentId): ByteArray {
         require(isIncidentId(incidentId) && isIncidentId(objectId))
         return "ScamShield|1|${purpose.name}|${incidentId.lowercase()}|${objectId.lowercase()}".toByteArray(Charsets.UTF_8)
