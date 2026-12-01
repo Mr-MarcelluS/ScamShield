@@ -23,6 +23,8 @@ class ReviewViewModel(private val service: ReviewService = ReviewService()) : Vi
     private var generation = 0
     fun reject(failure: Failure) { discard(); state = state.copy(error = failure) }
     fun acceptText(text: String) {
+        // Compose may echo the unchanged value after a rejected edit; keep its error latched.
+        if (text == state.text && state.error in listOf(Failure.TOO_LARGE, Failure.INVALID_INPUT)) return
         operation?.cancel(); generation++
         val failure = AnalysisInput(text).failure()
         if (failure == Failure.TOO_LARGE || failure == Failure.INVALID_INPUT) {
@@ -31,7 +33,7 @@ class ReviewViewModel(private val service: ReviewService = ReviewService()) : Vi
     }
     fun language(english: Boolean) {
         operation?.cancel(); generation++
-        state = state.copy(language = if (english) "en" else "other", review = null, busy = false, error = null)
+        state = state.copy(language = if (english) "en" else "other", review = null, busy = false)
     }
     fun discard() { operation?.cancel(); generation++; state = ReviewState() }
     fun analyze() {

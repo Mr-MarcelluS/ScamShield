@@ -45,6 +45,8 @@ class MainActivity : ComponentActivity() {
             } catch (_: RuntimeException) { review.reject(Failure.INVALID_INPUT) }
         } else if (incoming.action != Intent.ACTION_MAIN) review.reject(Failure.INVALID_INPUT)
         // Retain no original private extras in the activity's current intent.
-        intent = sanitizedIntent(incoming)
+        intent = sanitizedIntent(intent)
+        incoming.replaceExtras(null as Bundle?)
+        incoming.clipData = null
     }
 }
