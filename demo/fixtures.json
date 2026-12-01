@@ -1,0 +1,10 @@
+{
+  "syntheticOnly": true,
+  "files": {
+    "message.txt": "f50fad9df98b5e16dd9501ec40c69905d555c22b4e4ece030b33340efdb62996",
+    "synthetic-message.png": "d739f85d10be28c3613703e6b9f76f21ca2c9c6243289a789171256fe6a99909"
+  },
+  "expectedTextBand": "HIGH_CONCERN",
+  "expectedHost": "help.example",
+  "ocrExpectation": "Check and correct manually; exact OCR text is not guaranteed."
+}

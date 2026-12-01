@@ -1,0 +1,23 @@
+# Synthetic demonstration (#66)
+
+Target duration: 6 minutes. This is a reproducible script, not a completed timed device study. #65 release acceptance is incomplete. Use a disposable test device/profile containing no personal data. Install the debug APK from this branch; configure its normal Android screen lock yourself. Do not run credential-changing CI commands on a personal phone.
+
+Copy `synthetic-message.png` to the test device's Downloads using `adb push demo/synthetic-message.png /sdcard/Download/`. Its visible text is fictional and `help.example` is reserved. Keep the device offline during review/OCR. Verify fixture hashes with `python3 scripts/check_demo.py`. The PNG is a committed fixture, so no font/rendering dependency is required to reproduce the demo.
+
+| Time | Actions | Expected observation |
+|---|---|---|
+| 0:00–0:40 | Open Local incidents, authenticate with the device credential, then Review a message. Paste `message.txt`; keep English selected; tap Analyze locally. | High concern from an explicit secret request; host `help.example`; a warning that text cannot establish safety. Analysis never opens the link. |
+| 0:40–1:20 | What happened next? Leave unknown answers unknown, choose that money was paid, and view guidance. | Financial-loss guidance is available regardless of score. State that catalog-specific steps await source review. Show the dialer/report buttons without tapping them. Never place a call or submit a report. |
+| 1:20–2:00 | Return to review and Save as a local incident with title `FICTIONAL DEMO`. Confirm encrypted save. Lock vault; authenticate again and reopen the incident. | Saved assessment and exposure appear; local status is explicitly not an official case status. No account or cloud recovery exists. |
+| 2:00–3:30 | With the incident selected, Screenshot preview → Choose screenshot → select the fixture. Attach original and confirm Save original encrypted. Extract Latin text offline; inspect/correct the transcription against the image and Confirm transcription for local review. | Original bytes stay separate from corrected text. OCR can misread or omit words; confirmation does not automatically analyze. Saved original digest remains unchanged. Do not claim that a new OCR-derived incident is automatically linked to this original. |
+| 3:30–4:40 | Reopen the saved incident, Review an export of this incident. Inspect the default summary, optionally add/edit message text; leave originals unselected. Prepare exact export preview. | Exact summary, manifest and hashes are visible. No original image is included by default. Explain that selected originals are unredacted. Acknowledge warning and open share chooser, then cancel without choosing a recipient. Chooser opening is not delivery. |
+| 4:40–5:20 | Cancel and remove temporary export. Delete this incident and confirm. Optionally Delete all local data and confirm only on this disposable setup. | Case disappears. Key destruction applies to local data; source fixture in Downloads and any recipient copies remain outside the app's control. |
+| 5:20–6:00 | State limitations below and record observations. | No safety verdict, automatic report, suspicious URL visit, APK execution, actual call or private data was used. |
+
+Limitations to state: English rules miss paraphrases and flag quoted advice; frozen synthetic holdout high-concern precision is 2/6 and suspicious recall 9/30, below release targets. Latin OCR requires correction. Guidance sources and accessibility/usability require independent review. Device loss, uninstall or lost keys can permanently lose local cases. Exports temporarily contain plaintext and recipient copies cannot be recalled. This independent student project is unaffiliated with government ScamShield services.
+
+If authentication, OCR, save or export fails, stop that step and record the actual error; do not substitute a mock success. A screen-off or long background interval locks/clears private state; authenticate and restart the affected step if needed. `FLAG_SECURE` intentionally prevents ordinary screen recording: use a consenting observer on the synthetic setup, not a production security bypass.
+
+## Evidence still required
+
+Record device/API, exact commit/APK SHA-256, start/end times, each step's actual result, deviations, and observer identity/consent in a private review record. Run once on the target physical device and once with another person following only this script. No such run or independent observer is claimed here. #66 stays open until its dependency, timed run, independent reproduction and review are satisfied.
