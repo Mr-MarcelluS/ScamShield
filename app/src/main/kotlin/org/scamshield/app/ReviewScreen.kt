@@ -6,6 +6,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -16,7 +17,8 @@ import androidx.compose.ui.unit.dp
 import org.scamshield.core.*
 
 @Composable
-fun ReviewScreen(model: ReviewViewModel, response: ResponseViewModel, incidents: IncidentViewModel, authenticate: () -> Unit) {
+fun ReviewScreen(model: ReviewViewModel, response: ResponseViewModel, incidents: IncidentViewModel, images: ImageViewModel, authenticate: () -> Unit, pickImage: () -> Unit) {
+    LaunchedEffect(incidents.unlocked) { if (!incidents.unlocked) images.vaultLocked() }
     MaterialTheme {
         Surface(Modifier.fillMaxSize()) {
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -25,6 +27,7 @@ fun ReviewScreen(model: ReviewViewModel, response: ResponseViewModel, incidents:
                 OutlinedButton(onClick = { response.page = Page.REVIEW }, modifier = Modifier.fillMaxWidth()) { Text("Review a message") }
                 Button(onClick = { response.page = Page.EXPOSURE }, modifier = Modifier.fillMaxWidth()) { Text("I need help now") }
                 OutlinedButton(onClick = { response.page = Page.VAULT }, modifier = Modifier.fillMaxWidth()) { Text("Local incidents") }
+                OutlinedButton(onClick = { response.page = Page.IMAGE }, modifier = Modifier.fillMaxWidth()) { Text("Screenshot preview") }
                 when (response.page) {
                     Page.REVIEW -> {
                         ReviewContent(model) { model.discard(); response.reset() }
@@ -32,9 +35,13 @@ fun ReviewScreen(model: ReviewViewModel, response: ResponseViewModel, incidents:
                     }
                     Page.EXPOSURE -> ExposureContent(response)
                     Page.GUIDANCE -> GuidanceContent(response)
-                    Page.VAULT -> VaultContent(incidents, authenticate)
+                    Page.VAULT -> {
+                        VaultContent(incidents, authenticate) { incidents.lock(); images.clear(); model.discard(); response.reset() }
+                        incidents.selected?.let { selected -> ImageContent(images, selected.id, selected.title, pickImage) { incidents.open(selected.id) } }
+                    }
+                    Page.IMAGE -> ImageContent(images, null, null, pickImage, allowSavedPreview = incidents.unlocked) {}
                 }
-                if (response.page != Page.VAULT) SaveIncidentButton(incidents, model, response)
+                if (response.page in listOf(Page.REVIEW, Page.EXPOSURE, Page.GUIDANCE)) SaveIncidentButton(incidents, model, response)
             }
         }
     }

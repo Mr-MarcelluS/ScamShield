@@ -18,6 +18,10 @@ class MainActivity : ComponentActivity() {
     private lateinit var review: ReviewViewModel
     private lateinit var response: ResponseViewModel
     private lateinit var incidents: IncidentViewModel
+    private lateinit var images: ImageViewModel
+    private val imagePicker = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) images.accept(uri)
+    }
     private val credentialLauncher = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == RESULT_OK) incidents.authenticated() else incidents.cancelAuthentication()
     }
@@ -28,6 +32,7 @@ class MainActivity : ComponentActivity() {
         review.discard()
         response.reset()
         incidents.clear()
+        images.clear()
     }
     private val screenOff = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -40,6 +45,7 @@ class MainActivity : ComponentActivity() {
         if (backgroundAt?.let { android.os.SystemClock.elapsedRealtime() - it >= 60_000 } == true) clearPrivateState.run()
         backgroundAt = null
         VaultProvider.get(this).foreground()
+        if (incidents.unlocked && !VaultProvider.get(this).isUnlocked()) clearPrivateState.run()
     }
     override fun onStop() {
         backgroundAt = android.os.SystemClock.elapsedRealtime()
@@ -58,12 +64,15 @@ class MainActivity : ComponentActivity() {
         review = ViewModelProvider(this)[ReviewViewModel::class.java]
         response = ViewModelProvider(this)[ResponseViewModel::class.java]
         incidents = ViewModelProvider(this)[IncidentViewModel::class.java]
+        images = ViewModelProvider(this)[ImageViewModel::class.java]
         response.initialize(applicationContext)
         ContextCompat.registerReceiver(this, screenOff, IntentFilter(Intent.ACTION_SCREEN_OFF), ContextCompat.RECEIVER_NOT_EXPORTED)
         // Restored activities must not reload private content from an old share intent.
         if (savedInstanceState == null) acceptIntent(intent)
         else intent = sanitizedIntent(intent)
-        setContent { ReviewScreen(review, response, incidents) { incidents.authenticate { credentialLauncher.launch(it) } } }
+        setContent { ReviewScreen(review, response, incidents, images,
+            authenticate = { incidents.authenticate { credentialLauncher.launch(it) } },
+            pickImage = { imagePicker.launch(arrayOf("image/png", "image/jpeg")) }) }
     }
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
@@ -76,9 +85,17 @@ class MainActivity : ComponentActivity() {
     private fun acceptIntent(incoming: Intent) {
         if (incoming.action == Intent.ACTION_SEND) {
             review.discard()
+            images.clear()
             response.reset()
             try {
-                if (incoming.type != "text/plain") review.reject(Failure.INVALID_INPUT)
+                if (incoming.type in listOf("image/png", "image/jpeg")) {
+                    incidents.backToList()
+                    response.page = Page.IMAGE
+                    @Suppress("DEPRECATION")
+                    val uri = if (android.os.Build.VERSION.SDK_INT >= 33) incoming.getParcelableExtra(Intent.EXTRA_STREAM, android.net.Uri::class.java)
+                        else incoming.getParcelableExtra(Intent.EXTRA_STREAM) as? android.net.Uri
+                    if (uri == null || (incoming.clipData?.itemCount ?: 0) > 1) images.reject() else images.accept(uri)
+                } else if (incoming.type != "text/plain") review.reject(Failure.INVALID_INPUT)
                 else {
                     val text = incoming.getCharSequenceExtra(Intent.EXTRA_TEXT)
                     if (text == null) review.reject(Failure.EMPTY_INPUT)
